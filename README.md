@@ -227,6 +227,20 @@ document to open. Once someone has read that page, set `source` to its URL and `
 | `it13` | H13: ≤3: +0.14 · ≤6: +0.18 · ≤10: +0.22 · ≤18: +0.27 (−0) | normal | ISO 286-1:2010 Table 1, ISO 273 |
 | `screw-major-6g` | ≤3: −0.02…−0.13 · ≤6: −0.02…−0.17 | normal | ISO 965-2/-3 |
 
+#### Primary data that could be reached (2026-11-29, through GitHub)
+
+These do not give tolerances, so no preset changed. They are recorded so the next person does not search again.
+
+| What | Value | Where (opened) | Status |
+|---|---|---|---|
+| ATOMS3 Lite outer size | 24.0 × 24.0 × 9.507 mm (nominal CAD bounding box) | `m5stack/M5_Hardware`, `Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl` (M5Stack's own repo) | primary, nominal only; used in the Samantha example notes. USB-C position not extracted |
+| UltiMaker shrinkage compensation | PLA 100.2 % XY / 100.1 % Z (S3/S5), PETG 100.5 % / 100.1 %, ABS 100 % | `Ultimaker/fdm_materials` material profiles | primary, but compensation factors, not accuracy or CLTE |
+| TAL220 bar load cell | 80 × 12.7 × 12.7 mm, M4/M5 holes; no deflection stated | maker's datasheet PDF held in a third-party repo (`uwo-fast/mass-scale`) | publisher's document, third-party copy; deflection still unknown |
+| USB Type-C overmold clearance | plug overmold ≥ 0.05 mm from the product's outer surface | USB Type-C Cable and Connector Specification R2.0 (2019), Fig. 3-80, copy in `jenschr/USB-C-Connectors` | publisher's document, third-party copy; plug/receptacle depths not extracted |
+
+Not found in any reachable repository: pin-header tolerance datasheets, filament CLTE data sheets, printer
+accuracy statements, PCB fab tolerances.
+
 Thermal coefficients (`THERMAL_MATERIALS`, all assumptions): PLA 68 µm/m·K (the high end of the
 roughly 40–70 we saw in search summaries, so growth is not under-estimated), PETG 60, ABS 90, aluminium 23.
 Check against the technical data sheet of the filament or alloy you actually use.
@@ -311,8 +325,8 @@ on the module (derived from the seed's notch position).
   library does not compute stiffness, creep or warp.
 - **Preset values are unverified assumptions** (see §4), and the textbook examples were checked through
   open-source restatements, not the books (see §5).
-- **Not checked because the data could not be opened:** USB Type-C plug and receptacle dimensions, the
-  ATOMS3 Lite mechanical drawing (USB-C position), and the 5 kg load-cell deflection.
+- **Not checked because the data could not be opened:** USB Type-C plug and receptacle mating dimensions, the
+  USB-C position on the ATOMS3 Lite (its outer size is confirmed from M5Stack's CAD), and the 5 kg load-cell deflection.
 
 ## 8. API summary
 

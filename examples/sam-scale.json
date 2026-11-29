@@ -11,7 +11,7 @@
         { "id": "lip-position", "label": "받침대 턱 위치 (손으로 붙임)", "nominal": 26.5, "tolerance": 0.5, "distribution": { "kind": "uniform" }, "adjustable": true, "direction": 1,
           "note": "assumption: placed by hand and fixed with double-sided tape; ±0.5 mm, any value equally likely. Measure 5 trial placements to replace it." },
         { "id": "front-wall", "label": "앞벽 두께", "nominal": 2.0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "board-depth", "label": "ATOMS3 Lite 깊이 (24mm)", "nominal": 24.0, "preset": "module-outline", "direction": -1, "note": "24 mm from sam-seed internals (sizeBasis measured); tolerance from preset (assumption)" }
+        { "id": "board-depth", "label": "ATOMS3 Lite 깊이 (24mm)", "nominal": 24.0, "preset": "module-outline", "direction": -1, "note": "24 mm nominal confirmed from M5Stack's own CAD (m5stack/M5_Hardware Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl, bounding box 24.0 × 24.0 × 9.507 mm, read 2026-11-29). The CAD has no tolerance: ± comes from the module-outline preset (assumption)" }
       ],
       "requirement": {
         "min": 0, "label": "보드가 받침대에 밀리지 않고 들어가야 해요", "labelEn": "board must go in without the bracket pushing on it", "kind": "must",
