@@ -43,7 +43,7 @@ const stack = (c: Common, title: string, contributors: Contributor[], requiremen
 /** Shaft in a hole. Gap = hole diameter − shaft diameter (diametral clearance). */
 export function shaftInHole(o: Common & { hole: Dim; shaft: Dim; minClearance?: number; maxClearance?: number }): Stack {
   const r: Requirement = { min: o.minClearance ?? 0, label: "축이 구멍에 들어가야 해요", labelEn: "shaft must go into the hole" };
-  if (o.maxClearance != null) r.max = o.maxClearance;
+  if (o.maxClearance != null) { r.max = o.maxClearance; r.maxLabel = "축이 덜컹거리지 않아야 해요"; r.maxLabelEn = "shaft must not wobble"; r.maxKind = "should"; }
   return stack(o, "축-구멍 끼움", [dim(o.hole, 1), dim(o.shaft, -1)], req(o.requirement, r));
 }
 
@@ -56,14 +56,14 @@ export function partInPocket(o: Common & { part: Dim; pocket?: Dim; walls?: [Dim
   const loop: Contributor[] = o.pocket ? [dim(o.pocket, 1)] : o.walls ? [dim(o.walls[1], 1), dim(o.walls[0], -1)] : [];
   loop.push(dim(o.part, -1));
   const r: Requirement = { min: o.minClearance ?? 0, label: "부품이 자리에 들어가야 해요", labelEn: "part must slide into the pocket" };
-  if (o.maxPlay != null) r.max = o.maxPlay;
+  if (o.maxPlay != null) { r.max = o.maxPlay; r.maxLabel = "부품이 덜컹거리지 않아야 해요"; r.maxLabelEn = "part must not rattle"; r.maxKind = "should"; }
   return stack(o, "부품-자리 끼움", loop, req(o.requirement, r));
 }
 
 /** Stacked heights under a lid. Gap = lid inner height − Σ part heights. */
 export function stackUnderLid(o: Common & { lid: Dim; parts: Dim[]; minClearance?: number; maxClearance?: number }): Stack {
   const r: Requirement = { min: o.minClearance ?? 0, label: "뚜껑이 닫혀야 해요", labelEn: "lid must close" };
-  if (o.maxClearance != null) r.max = o.maxClearance;
+  if (o.maxClearance != null) { r.max = o.maxClearance; r.maxLabel = "안의 부품이 덜컹거리지 않아야 해요"; r.maxLabelEn = "parts must not rattle under the lid"; r.maxKind = "should"; }
   return stack(o, "쌓은 높이와 뚜껑", [dim(o.lid, 1), ...o.parts.map((p) => dim(p, -1))], req(o.requirement, r));
 }
 

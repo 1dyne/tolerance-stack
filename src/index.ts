@@ -12,7 +12,7 @@ export type { Preset, SizeBand, ThermalMaterial } from "./presets.js";
 export { shaftInHole, partInPocket, stackUnderLid, openingToConnector, thermal } from "./helpers.js";
 export type { Dim } from "./helpers.js";
 export { createRng } from "./methods/prng.js";
-export { worstCase, rss, mrss, monteCarlo, contributions, nominalGap, meanGap, gapStdDev, DEFAULTS } from "./methods/analyze.js";
+export { worstCase, rss, mrss, monteCarlo, contributions, nominalGap, meanGap, gapStdDev, drakeFactor, DEFAULTS } from "./methods/analyze.js";
 export { planFix } from "./fix.js";
 export type { FixPlan } from "./fix.js";
 export { MESSAGES } from "./messages/index.js";

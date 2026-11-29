@@ -15,6 +15,8 @@ export type FixPlan = {
   windowTooNarrow: boolean;
   /** Suggest a fit with adjustment or a locating feature instead of more precision. */
   suggestAdjustable: boolean;
+  /** A hand-placed (adjustable) contributor is among the two biggest. */
+  handPlaced: boolean;
   adjustableId: string | null;
 };
 
@@ -54,9 +56,9 @@ export function planFix(a: StackAnalysis): FixPlan {
     const k = Math.abs(coef(topC));
     const fromHalf = half(topC);
     const toHalf = fromHalf - R / k;
-    tighten = { id: topC.id, label: topC.label, fromHalf: r6(fromHalf), toHalf: r6(Math.max(0, toHalf)), feasible: meanInside && toHalf >= 0 };
+    tighten = { id: topC.id, label: topC.label, fromHalf: r6(fromHalf), toHalf: r6(Math.max(0, toHalf)), feasible: meanInside && toHalf > 1e-6 };
   }
   const adjustable = a.contributors.find((c) => c.adjustable && a.contributions.slice(0, 2).some((x) => x.id === c.id));
-  const suggestAdjustable = Boolean(adjustable) || windowTooNarrow || (tighten != null && !tighten.feasible);
-  return { shiftForAll, shiftForMost, tighten, windowTooNarrow, suggestAdjustable, adjustableId: adjustable?.id ?? topC?.id ?? null };
+  const suggestAdjustable = Boolean(adjustable) || (tighten != null && !tighten.feasible);
+  return { shiftForAll, shiftForMost, tighten, windowTooNarrow, suggestAdjustable, handPlaced: Boolean(adjustable), adjustableId: adjustable?.id ?? topC?.id ?? null };
 }

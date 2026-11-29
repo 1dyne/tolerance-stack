@@ -28,7 +28,7 @@ export const ko: Messages = {
       `공칭 틈 ${n2(a.nominal)}mm`,
       `최악의 경우 ${n2(a.worstCase.min)}~${n2(a.worstCase.max)}mm`,
       `통계(RSS ${a.rss.sigma}σ) ${n2(a.rss.min)}~${n2(a.rss.max)}mm`,
-      `수정 RSS(×${a.mrss.factor}) ${n2(a.mrss.min)}~${n2(a.mrss.max)}mm`,
+      `수정 RSS(×${a.mrss.factor.toFixed(2)}) ${n2(a.mrss.min)}~${n2(a.mrss.max)}mm`,
       mc ? `시뮬레이션 ${mc.samples}회(시드 ${mc.seed})${mc.outOfSpec != null ? `: ${pct(mc.outOfSpec)} 범위 밖` : ""}` : null,
       `필요 ${reqText(a)}`
     ].filter(Boolean).join(" · ");
@@ -36,14 +36,16 @@ export const ko: Messages = {
   fitFails: (c: Ctx) =>
     `「${c.title}」에서 ‘${c.reqLabel}’이(가) 지켜지지 않아요. 최악의 경우는 물론 통계로 봐도 틈이 ${n2(c.a.rss.min)}~${n2(c.a.rss.max)}mm라서 필요한 ${reqText(c.a)}를 벗어나요.${mcSentence(c.a)}`,
   fitFailsSometimes: (c: Ctx) =>
-    `「${c.title}」: 대부분은 맞지만, 일부는 맞지 않아요. 통계로 보면 틈이 ${n2(c.a.rss.min)}~${n2(c.a.rss.max)}mm라 괜찮은데, 최악의 경우에는 ${n2(c.a.worstCase.min)}~${n2(c.a.worstCase.max)}mm까지 가서 ‘${c.reqLabel}’(${reqText(c.a)})를 벗어나요.${mcSentence(c.a)}`,
+    `「${c.title}」: 대부분은 맞지만, 일부는 맞지 않아요. 통계로 보면 틈이 ${n2(c.a.rss.min)}~${n2(c.a.rss.max)}mm${c.rssOk === false ? "(측정 불확실성 안쪽)" : "라 괜찮은데"}, 최악의 경우에는 ${n2(c.a.worstCase.min)}~${n2(c.a.worstCase.max)}mm까지 가서 ‘${c.reqLabel}’(${reqText(c.a)})를 벗어나요.${mcSentence(c.a)}`,
   fix(c) {
-    const p = c.plan; const out: string[] = [];
-    if (p.shiftForAll != null && p.shiftForAll !== 0) out.push(p.shiftForAll > 0 ? `틈을 ${n2(p.shiftForAll)}mm 넓히면 모두 맞아요` : `틈을 ${n2(-p.shiftForAll)}mm 좁히면 모두 맞아요`);
-    if (p.shiftForMost != null && p.shiftForMost !== 0 && p.shiftForMost !== p.shiftForAll) out.push(`${n2(Math.abs(p.shiftForMost))}mm만 ${p.shiftForMost > 0 ? "넓혀도" : "좁혀도"} 대부분 맞아요`);
+    const p = c.plan; const out: string[] = []; let option = false;
+    if (p.shiftForAll != null && p.shiftForAll !== 0) { out.push(p.shiftForAll > 0 ? `틈을 ${n2(p.shiftForAll)}mm 넓히면 모두 맞아요` : `틈을 ${n2(-p.shiftForAll)}mm 좁히면 모두 맞아요`); option = true; }
+    if (p.shiftForMost != null && p.shiftForMost !== 0 && p.shiftForMost !== p.shiftForAll) { out.push(`${n2(Math.abs(p.shiftForMost))}mm만 ${p.shiftForMost > 0 ? "넓혀도" : "좁혀도"} 대부분 맞아요`); option = true; }
     if (p.windowTooNarrow) out.push("허용 범위가 부품 오차의 합보다 좁아서, 치수를 옮기는 것만으로는 해결되지 않아요");
-    if (p.tighten?.feasible) out.push(`또는 「${p.tighten.label}」의 오차를 ±${n2(p.tighten.fromHalf)}mm에서 ±${n2(p.tighten.toHalf)}mm로 줄여요`);
-    if (p.suggestAdjustable) out.push("손으로 붙이는 테이프 대신 자리를 잡아 주는 홈(슬롯)이나 턱을 만들거나, 긴 구멍과 나사처럼 조립할 때 위치를 맞출 수 있는 결합으로 바꾸는 것이 더 확실해요");
+    if (p.tighten?.feasible) { out.push(`${option ? "또는 " : ""}「${p.tighten.label}」의 오차를 ±${n2(p.tighten.fromHalf)}mm에서 ±${n2(p.tighten.toHalf)}mm로 줄여요`); option = true; }
+    if (p.suggestAdjustable) out.push(p.handPlaced
+      ? "손으로 붙이는 테이프 대신 자리를 잡아 주는 홈(슬롯)이나 턱을 출력해 넣거나, 긴 구멍과 나사처럼 조립할 때 위치를 맞출 수 있는 결합으로 바꾸는 것이 더 확실해요"
+      : "오차가 여러 단계로 쌓이지 않게 두 부품을 서로 직접 맞추는 턱·맞춤 핀을 만들거나, 긴 구멍과 나사처럼 조립할 때 위치를 맞출 수 있는 결합으로 바꿔요");
     return out.join(". ") + (out.length ? "." : "");
   },
   topContributor: (c) => {

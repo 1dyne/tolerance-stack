@@ -40,13 +40,23 @@ export function rss(cs: ResolvedContributor[], k: number = DEFAULTS.sigma): Rang
   return { min: clean(m - k * sd), max: clean(m + k * sd), sigma: k, stdDev: clean(sd) };
 }
 
+/** Drake's variable correction factor: Cf = 0.5·(T_wc − T_rss)/(T_rss·(√n − 1)) + 1, n = contributors with a tolerance. */
+export function drakeFactor(cs: ResolvedContributor[], k: number = DEFAULTS.sigma): number {
+  const n = cs.filter((c) => half(c) * Math.abs(coef(c)) > 0).length;
+  const tr = k * gapStdDev(cs);
+  const tw = cs.reduce((s, c) => s + Math.abs(coef(c)) * half(c), 0);
+  if (n < 2 || tr <= 0) return 1;
+  return 0.5 * (tw - tr) / (tr * (Math.sqrt(n) - 1)) + 1;
+}
+
 /** Modified RSS: mean ± min(Cf · T_rss, T_wc). Never wider than worst case. */
-export function mrss(cs: ResolvedContributor[], k: number = DEFAULTS.sigma, factor: number = DEFAULTS.mrssFactor): Range & { factor: number } {
+export function mrss(cs: ResolvedContributor[], k: number = DEFAULTS.sigma, factor: number | "drake" = DEFAULTS.mrssFactor): Range & { factor: number; method: "fixed" | "drake" } {
   const m = meanGap(cs);
   const tr = k * gapStdDev(cs);
   const tw = cs.reduce((s, c) => s + Math.abs(coef(c)) * half(c), 0);
-  const t = Math.min(factor * tr, tw);
-  return { min: clean(m - t), max: clean(m + t), factor };
+  const f = factor === "drake" ? drakeFactor(cs, k) : factor;
+  const t = Math.min(f * tr, tw);
+  return { min: clean(m - t), max: clean(m + t), factor: clean(f), method: factor === "drake" ? "drake" : "fixed" };
 }
 
 export function monteCarlo(cs: ResolvedContributor[], req: Requirement | null, samples: number = DEFAULTS.samples, seed: number = DEFAULTS.seed): MonteCarloResult {

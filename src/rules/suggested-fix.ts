@@ -1,12 +1,11 @@
 import type { Rule } from "./context.js";
-import { classify } from "./context.js";
+import { classifySides } from "./context.js";
 
 /** info: numeric fix options for a stack whose worst case fails. */
 export const suggestedFix: Rule = {
   info: { id: "suggested-fix", title: "Suggested fixes: open/close the gap, tighten the worst contributor, or use an adjustable fit", source: null, assumption: false },
   run(ctx) {
-    const k = classify(ctx);
-    if (k !== "fails" && k !== "sometimes") return [];
+    if (!classifySides(ctx).length) return [];
     const text = ctx.m.fix(ctx);
     if (!text) return [];
     const p = ctx.plan;

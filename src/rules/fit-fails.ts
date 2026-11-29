@@ -1,7 +1,9 @@
 import type { Rule } from "./context.js";
-import { affectedOf, classify } from "./context.js";
+import { affectedOf, classifySides, sideSeverity } from "./context.js";
 
-/** blocked: worst case violates a must requirement by more than the stated uncertainty AND the RSS limits fail too. */
+const rank = { blocked: 0, warning: 1, info: 2 } as const;
+
+/** blocked (must) / warning (should): worst case violates the requirement by more than the stated uncertainty AND the RSS limit fails too. */
 export const fitFails: Rule = {
   info: {
     id: "fit-fails",
@@ -10,15 +12,11 @@ export const fitFails: Rule = {
     assumption: true
   },
   run(ctx) {
-    if (classify(ctx) !== "fails") return [];
-    const must = (ctx.a.requirement?.kind ?? "must") === "must";
-    return [{
-      ruleId: "fit-fails",
-      severity: must ? "blocked" : "warning",
-      affected: affectedOf(ctx),
-      message: ctx.m.fitFails(ctx),
-      evidence: ctx.m.evidence(ctx.a),
-      fix: ctx.m.fix(ctx) || undefined
-    }];
+    const sides = classifySides(ctx).filter((s) => s.status === "fails");
+    if (!sides.length) return [];
+    const severity = sides.map(sideSeverity).sort((x, y) => rank[x] - rank[y])[0]!;
+    const reqLabel = sides.map((s) => (ctx.locale === "en" ? s.labelEn : s.label)).join(" / ");
+    const c = { ...ctx, reqLabel };
+    return [{ ruleId: "fit-fails", severity, affected: affectedOf(ctx), message: ctx.m.fitFails(c), evidence: ctx.m.evidence(ctx.a), fix: ctx.m.fix(c) || undefined }];
   }
 };

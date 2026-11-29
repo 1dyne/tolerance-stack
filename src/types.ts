@@ -100,6 +100,10 @@ export type Requirement = {
   labelEn?: string;
   /** "must" = the device cannot be built/used if it fails (can be blocked). "should" = comfort/quality (at most warning). Default "must". */
   kind?: "must" | "should";
+  /** Optional overrides for the max side, when it protects something different (e.g. min "must slide in" = must, max "must not rattle" = should). */
+  maxLabel?: string;
+  maxLabelEn?: string;
+  maxKind?: "must" | "should";
 };
 
 export type Stack = {
@@ -117,8 +121,12 @@ export type Stack = {
 export type AnalysisSettings = {
   /** Number of standard deviations for the RSS limits. Default 3. */
   sigma?: number;
-  /** Modified-RSS correction factor. Default 1.5. */
-  mrssFactor?: number;
+  /**
+   * Modified-RSS correction factor. A number (default 1.5, the fixed factor used e.g. by Fischer's
+   * "adjusted RSS"), or "drake" for the variable factor Cf = 0.5·(T_wc − T_rss)/(T_rss·(√n − 1)) + 1
+   * (Drake, Dimensioning and Tolerancing Handbook, ch. 9).
+   */
+  mrssFactor?: number | "drake";
   /** Monte Carlo samples (default 20000) and seed (default 1). samples = 0 turns it off. */
   monteCarlo?: { samples?: number; seed?: number };
 };
@@ -186,7 +194,7 @@ export type StackAnalysis = {
   mean: number;
   worstCase: Range;
   rss: Range & { sigma: number; stdDev: number };
-  mrss: Range & { factor: number };
+  mrss: Range & { factor: number; method: "fixed" | "drake" };
   monteCarlo: MonteCarloResult | null;
   contributions: Contribution[];
   requirement: Requirement | null;

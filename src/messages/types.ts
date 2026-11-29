@@ -1,7 +1,7 @@
 import type { StackAnalysis } from "../types.js";
 import type { FixPlan } from "../fix.js";
 
-export type Ctx = { a: StackAnalysis; title: string; reqLabel: string; plan: FixPlan };
+export type Ctx = { a: StackAnalysis; title: string; reqLabel: string; plan: FixPlan; /** false when the statistical limit fails too on the side reported */ rssOk?: boolean };
 
 export type Messages = {
   /** One sentence each, for people with no engineering background. */
