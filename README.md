@@ -233,10 +233,10 @@ These do not give tolerances, so no preset changed. They are recorded so the nex
 
 | What | Value | Where (opened) | Status |
 |---|---|---|---|
-| ATOMS3 Lite outer size | 24.0 × 24.0 × 9.507 mm (nominal CAD bounding box) | `m5stack/M5_Hardware`, `Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl` (M5Stack's own repo) | primary, nominal only; used in the Samantha example notes. USB-C position not extracted |
-| UltiMaker shrinkage compensation | PLA 100.2 % XY / 100.1 % Z (S3/S5), PETG 100.5 % / 100.1 %, ABS 100 % | `Ultimaker/fdm_materials` material profiles | primary, but compensation factors, not accuracy or CLTE |
-| TAL220 bar load cell | 80 × 12.7 × 12.7 mm, M4/M5 holes; no deflection stated | maker's datasheet PDF held in a third-party repo (`uwo-fast/mass-scale`) | publisher's document, third-party copy; deflection still unknown |
-| USB Type-C overmold clearance | plug overmold ≥ 0.05 mm from the product's outer surface | USB Type-C Cable and Connector Specification R2.0 (2019), Fig. 3-80, copy in `jenschr/USB-C-Connectors` | publisher's document, third-party copy; plug/receptacle depths not extracted |
+| ATOMS3 Lite outer size | 24.0 × 24.0 × 9.507 mm (nominal CAD bounding box) | [M5Stack's own CAD](https://raw.githubusercontent.com/m5stack/M5_Hardware/master/Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl) | primary, nominal only; used in the Samantha example notes. USB-C position not extracted |
+| UltiMaker shrinkage compensation | PLA 100.2 % XY / 100.1 % Z (S3/S5), PETG 100.5 % / 100.1 %, ABS 100 % | [UltiMaker material profiles](https://raw.githubusercontent.com/Ultimaker/fdm_materials/master/ultimaker_pla_black.xml.fdm_material) (plus the PETG, Tough PLA and ABS black profiles) | primary, but compensation factors, not accuracy or CLTE |
+| TAL220 bar load cell | 80 × 12.7 × 12.7 mm, M4/M5 holes; no deflection stated | [maker's datasheet PDF in a third-party repo](https://raw.githubusercontent.com/uwo-fast/mass-scale/241c8ed29992aa2d2282416d0fcf0b86f095de06/docs/datasheets/TAL220.pdf) | publisher's document, third-party copy; deflection still unknown |
+| USB Type-C overmold clearance | plug overmold ≥ 0.05 mm from the product's outer surface | USB Type-C Cable and Connector Specification R2.0 (2019), Fig. 3-80, [copy in a third-party repo](https://raw.githubusercontent.com/jenschr/USB-C-Connectors/6525e55a1f1ddc363e8e2e90b5322b41c78ad0b7/datasheets/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf) | publisher's document, third-party copy; plug/receptacle depths not extracted |
 
 Not found in any reachable repository: pin-header tolerance datasheets, filament CLTE data sheets, printer
 accuracy statements, PCB fab tolerances.
