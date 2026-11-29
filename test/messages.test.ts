@@ -9,7 +9,7 @@ describe("messages", () => {
   });
   it("Korean is the default locale and uses 해요체", () => {
     const r = checkTolerances({ stacks: [pocket(0.3, 0.3, { min: 0, label: "들어가야 해요" })] });
-    for (const f of r.findings) expect(f.message).toMatch(/요[.)]?$|요\.\s|요$/);
+    for (const f of r.findings) expect(f.message).toMatch(/요\)?\.?$/);
     expect(r.findings.some((f) => /[가-힣]/.test(f.message))).toBe(true);
   });
   it("English messages contain no Hangul when English labels are given", () => {

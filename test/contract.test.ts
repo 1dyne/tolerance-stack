@@ -22,8 +22,11 @@ describe("CONTRACT.md result shape", () => {
     });
   });
   it("every rule has a source or is flagged as an assumption", () => {
-    for (const r of RULES) expect(r.source !== null || r.assumption || r.id.length > 0).toBe(true);
-    expect(RULES.map((r) => r.id).sort()).toEqual(["assumed-tolerance", "fit-fails", "fit-fails-sometimes", "suggested-fix", "top-contributor"]);
+    for (const r of RULES) expect(r.source !== null || r.assumption).toBe(true);
+    expect(RULES.map((r) => r.id).sort()).toEqual(["assumed-tolerance", "fit-fails", "fit-fails-sometimes", "nominal-fails", "suggested-fix", "top-contributor"]);
+    // the arithmetic-only rule is not an assumption; the statistical thresholds are
+    expect(RULES.find((r) => r.id === "nominal-fails")!.assumption).toBe(false);
+    expect(RULES.find((r) => r.id === "fit-fails")!.assumption).toBe(true);
   });
   it("disable removes a rule", () => {
     const r = checkTolerances(input, { disable: ["fit-fails", "top-contributor"] });

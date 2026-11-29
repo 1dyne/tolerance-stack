@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import raw from "../examples/sam-scale.json";
 import { checkTolerances } from "../src/index.js";
 import type { ToleranceInput } from "../src/types.js";
 
-const input = JSON.parse(readFileSync(new URL("../examples/sam-scale.json", import.meta.url), "utf8")) as ToleranceInput;
+const input = raw as unknown as ToleranceInput;
 const r = checkTolerances(input);
 const by = (stack: string) => r.findings.filter((f) => f.affected[0] === stack);
 

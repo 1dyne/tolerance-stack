@@ -27,7 +27,7 @@ describe("input checks: a missing value is never a pass", () => {
   it("a stack without requirement still analyses, but fit rules are skipped", () => {
     const r = checkTolerances({ stacks: [{ id: "s", contributors: [{ id: "a", nominal: 1, tolerance: 0.1, direction: 1 }] }] });
     expect(r.analyses).toHaveLength(1);
-    expect(r.skipped.map((s) => s.ruleId).sort()).toEqual(["fit-fails", "fit-fails-sometimes", "suggested-fix"]);
+    expect(r.skipped.map((s) => s.ruleId).sort()).toEqual(["fit-fails", "fit-fails-sometimes", "nominal-fails", "suggested-fix"]);
   });
   it("empty input skips everything", () => {
     expect(checkTolerances({ stacks: [] }).skipped.length).toBeGreaterThan(0);

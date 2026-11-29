@@ -54,7 +54,9 @@ export type Tolerance = number | { plus: number; minus: number };
 export type DimensionContributor = {
   kind?: "dimension";
   id: string;
+  /** Plain words shown to people. `name` is accepted as an alias. Messages never fall back to the id when one is given. */
   label?: string;
+  name?: string;
   nominal: number;
   /** Give either `tolerance` or `preset`. If both are missing the stack is skipped — a missing value is never a pass. */
   tolerance?: Tolerance;
@@ -75,6 +77,7 @@ export type ThermalContributor = {
   kind: "thermal";
   id: string;
   label?: string;
+  name?: string;
   /** Built-in material id (see THERMAL_MATERIALS) or give alphaPerK directly. */
   material?: string;
   /** Coefficient of linear expansion in 1/K (e.g. 68e-6). Overrides `material`. */
@@ -108,13 +111,18 @@ export type Requirement = {
 
 export type Stack = {
   id: string;
+  /** Plain words shown to people (Korean). `name` is accepted as an alias. */
   title?: string;
   titleEn?: string;
+  name?: string;
   /** Ordered contributors of the closed loop. Gap = Σ direction · sensitivity · dimension. */
   contributors: Contributor[];
   requirement?: Requirement;
   /** How far past the requirement the worst case must go before we call it definite (model/measurement uncertainty), mm. Default 0. */
   uncertaintyMm?: number;
+  /** Plain-language list of what the caller had to assume to build this stack (e.g. from quickFit). Reported by assumed-tolerance. */
+  assumed?: string[];
+  assumedEn?: string[];
   note?: string;
 };
 
