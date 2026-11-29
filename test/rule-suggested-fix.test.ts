@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { checkTolerances, planFix, analyzeStack } from "../src/index.js";
+import type { StackAnalysis } from "../src/types.js";
+import { pocket } from "./fixtures/stacks.js";
+
+const run = (s: ReturnType<typeof pocket>, locale: "ko" | "en" = "en") => checkTolerances({ stacks: [s] }, { locale }).findings.filter((f) => f.ruleId === "suggested-fix");
+
+describe("rule suggested-fix", () => {
+  it("no fix when the stack passes", () => {
+    expect(run(pocket(0.2, 0.2, { min: 0, label: "x" }))).toEqual([]);
+  });
+  it("open the gap by the worst-case shortfall, or tighten the biggest contributor", () => {
+    // 0.5 ± 0.6 vs ≥ 0 → open by 0.10; tighten pocket ±0.3 → ±0.2
+    const plan = planFix(analyzeStack(pocket(0.3, 0.3, { min: 0, label: "x" }), { monteCarlo: { samples: 0 } }) as StackAnalysis);
+    expect(plan.shiftForAll).toBeCloseTo(0.1, 9);
+    expect(plan.shiftForMost).toBe(0);
+    expect(plan.tighten).toMatchObject({ fromHalf: 0.3, toHalf: 0.2, feasible: true });
+    const f = run(pocket(0.3, 0.3, { min: 0, label: "x" }))[0]!;
+    expect(f.severity).toBe("info");
+    expect(f.fix).toContain("Open the gap by 0.10 mm");
+  });
+  it("a window narrower than the tolerance sum cannot be fixed by moving a nominal; a hand-placed part gets the locating-feature advice", () => {
+    const s = pocket(0.5, 0.3, { min: 0, max: 0.8, label: "x" });
+    s.contributors[0] = { ...s.contributors[0]!, adjustable: true } as never;
+    const plan = planFix(analyzeStack(s, { monteCarlo: { samples: 0 } }) as StackAnalysis);
+    expect(plan.windowTooNarrow).toBe(true);
+    expect(plan.shiftForAll).toBeNull();
+    expect(plan.suggestAdjustable).toBe(true);
+    expect(run(s)[0]!.fix).toMatch(/instead of hand-placed tape/);
+  });
+});

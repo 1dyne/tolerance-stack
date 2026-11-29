@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Samantha stock scale example > summary is stable (seeded Monte Carlo) 1`] = `
+[
+  0.0972,
+  0.0011,
+  0,
+  0,
+  0,
+  0.0002,
+]
+`;
