@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`seeded PRNG (xoshiro128**) > first values are pinned so a change of algorithm is noticed 1`] = `
+[
+  568605996,
+  753928849,
+  889393937,
+]
+`;

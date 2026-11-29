@@ -33,11 +33,17 @@ export function gapStdDev(cs: ResolvedContributor[]): number {
   return Math.sqrt(cs.reduce((s, c) => s + (coef(c) * half(c) * sigmaFactor(c.distribution)) ** 2, 0));
 }
 
-/** RSS limits: mean ± k·σ_gap. With all-normal Cpk=1 inputs and k=3 this is the textbook √Σ(a·t)². */
+/**
+ * RSS limits: mean ± min(k·σ_gap, T_wc). With all-normal Cpk=1 inputs and k=3 this is the textbook √Σ(a·t)².
+ * Capped at the worst case: a few bounded (uniform/triangular) contributors can make k·σ wider than
+ * physically possible, and a statistical range is never wider than the worst case.
+ */
 export function rss(cs: ResolvedContributor[], k: number = DEFAULTS.sigma): Range & { sigma: number; stdDev: number } {
   const m = meanGap(cs);
   const sd = gapStdDev(cs);
-  return { min: clean(m - k * sd), max: clean(m + k * sd), sigma: k, stdDev: clean(sd) };
+  const tw = cs.reduce((s, c) => s + Math.abs(coef(c)) * half(c), 0);
+  const t = Math.min(k * sd, tw);
+  return { min: clean(m - t), max: clean(m + t), sigma: k, stdDev: clean(sd) };
 }
 
 /** Drake's variable correction factor: Cf = 0.5·(T_wc − T_rss)/(T_rss·(√n − 1)) + 1, n = contributors with a tolerance. */
@@ -62,18 +68,17 @@ export function mrss(cs: ResolvedContributor[], k: number = DEFAULTS.sigma, fact
 export function monteCarlo(cs: ResolvedContributor[], req: Requirement | null, samples: number = DEFAULTS.samples, seed: number = DEFAULTS.seed): MonteCarloResult {
   const rng = createRng(seed);
   const parts = cs.map((c) => ({ a: coef(c), m: mid(c), h: half(c), d: c.distribution }));
-  let sum = 0, sum2 = 0, lo = Infinity, hi = -Infinity, below = 0, above = 0;
+  let mean = 0, m2 = 0, lo = Infinity, hi = -Infinity, below = 0, above = 0;
   for (let i = 0; i < samples; i++) {
     let g = 0;
     for (const p of parts) g += p.a * (p.m + p.h * sampleUnit(p.d, rng));
-    sum += g; sum2 += g * g;
+    const delta = g - mean; mean += delta / (i + 1); m2 += delta * (g - mean); // Welford
     if (g < lo) lo = g;
     if (g > hi) hi = g;
     if (req?.min != null && g < req.min) below++;
     else if (req?.max != null && g > req.max) above++;
   }
-  const mean = sum / samples;
-  const std = Math.sqrt(Math.max(0, sum2 / samples - mean * mean));
+  const std = Math.sqrt(Math.max(0, m2 / samples));
   const has = req != null && (req.min != null || req.max != null);
   const p = (below + above) / samples;
   return {

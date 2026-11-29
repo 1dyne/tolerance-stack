@@ -1,0 +1,712 @@
+[
+ {
+  "id": "fischer_fig8_9_to_8_14",
+  "original_citation": "B. R. Fischer, Mechanical Tolerance Stackup and Analysis, 2nd ed. (CRC Press / Taylor & Francis, 2011), Figures 8.9-8.14 (statistical chain), as reproduced by the Katydid project",
+  "provenance": "secondary: open-source repo restating the textbook example (book itself not reachable/opened)",
+  "urls_opened": [
+   "https://raw.githubusercontent.com/Foadsf/Katydid/HEAD/docs/tutorial-stackup.adoc",
+   "https://raw.githubusercontent.com/Foadsf/Katydid/HEAD/tests/test_tolerance.py"
+  ],
+  "units": "mm (as given; units not stated explicitly)",
+  "contributors": [
+   {
+    "name": "A to B (overall)",
+    "nominal": 56.5,
+    "plus_tol": 1.5,
+    "minus_tol": 1.5,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "Part 1",
+    "nominal": 11,
+    "plus_tol": 1,
+    "minus_tol": 1,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "Part 2",
+    "nominal": 17.5,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "Part 3",
+    "nominal": 16.5,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": -1,
+    "sensitivity": 1.0
+   }
+  ],
+  "results": {
+   "nominal_gap": 11.5,
+   "worst_case": {
+    "plus_minus": 3.5,
+    "min": 8.0,
+    "max": 15.0
+   },
+   "rss": {
+    "plus_minus_exact": 1.9365,
+    "plus_minus_book": 1.94,
+    "min": 9.5635,
+    "max": 13.4365,
+    "book_limits": [
+     9.56,
+     13.44
+    ]
+   },
+   "adjusted_rss": {
+    "factor": 1.5,
+    "formula": "1.5 x RSS",
+    "plus_minus_exact": 2.9047,
+    "plus_minus_book": 2.91,
+    "min": 8.5953,
+    "max": 14.4047,
+    "book_limits": [
+     8.59,
+     14.41
+    ]
+   },
+   "monte_carlo": {
+    "note": "repo's own MC (not from book): 10,000 builds, each tol = 3 sigma normal; sd ~ RSS/3 ~ 0.645; ~2% outside spec 10..13",
+    "spec": [
+     10,
+     13
+    ]
+   }
+  },
+  "verbatim_quote": "|Worst case |±3.5 |8.0 … 15.0 | ... |RSS |±1.9365 |9.5635 … 13.4365 |√(1.5² + 1² + 0.5² + 0.5²) ... |Adjusted RSS (× 1.5) |±2.9047 |8.5953 … 14.4047 | ... Fischer's book prints ±1.94 and ±2.91 for the last two: he rounds the RSS to 1.94 before multiplying by 1.5. The exact values are the ones above.",
+  "assumptions": [
+   "Equal-bilateral tolerances",
+   "RSS assumes independent, centred processes, each tolerance the same number of sigma (MC uses tol = 3 sigma)",
+   "Book's adjusted RSS uses rounded RSS 1.94 x 1.5"
+  ]
+ },
+ {
+  "id": "fischer_example_7_1_8_1_pin_groove",
+  "original_citation": "B. R. Fischer, Mechanical Tolerance Stackup and Analysis, 2nd ed., Example 7.1 (worst case, figs. 7.11-7.12) and Example 8.1 (statistical, figs. 8.16-8.17): groove width of a pin",
+  "provenance": "secondary: two open-source repos (same author, Foadsf) restating the textbook example; book not opened",
+  "urls_opened": [
+   "https://raw.githubusercontent.com/Foadsf/freecad-nxstyle/HEAD/docs/modules/ROOT/pages/tutorials/s.adoc",
+   "https://raw.githubusercontent.com/Foadsf/freecad-nxstyle/HEAD/tests/test_stackup.py",
+   "https://raw.githubusercontent.com/Foadsf/Katydid/HEAD/tests/test_tolerance.py"
+  ],
+  "units": "mm",
+  "contributors": [
+   {
+    "name": "Groove to head (head end to groove)",
+    "nominal": 30,
+    "plus_tol": 0.2,
+    "minus_tol": 0.2,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "Overall length",
+    "nominal": 45,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "Tip to groove",
+    "nominal": 13.2,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": -1,
+    "sensitivity": 1.0
+   }
+  ],
+  "results": {
+   "nominal_gap": 1.8,
+   "worst_case": {
+    "plus_minus": 1.2,
+    "min": 0.6,
+    "max": 3.0
+   },
+   "rss": {
+    "plus_minus_exact": 0.7348,
+    "plus_minus_book": 0.74,
+    "min": 1.0652,
+    "max": 2.5348
+   },
+   "adjusted_rss": {
+    "factor": 1.5,
+    "plus_minus_exact": 1.1023,
+    "plus_minus_book": 1.1,
+    "min": 0.6977,
+    "max": 2.9023,
+    "book_limits_rounded": [
+     0.7,
+     2.9
+    ]
+   },
+   "rss_percent_contribution_first_line": "0.04/0.54"
+  },
+  "verbatim_quote": "| Nominal | 1.8 | 1.8000 | / | Worst case | ±1.2 | ±1.2000 | 0.6000 to 3.0000 / | RSS | ±0.74 | ±0.7348 | 1.0652 to 2.5348 / | Adjusted RSS (1.5 × RSS) | ±1.1 | ±1.1023 | 0.6977 to 2.9023 (columns: Fischer | NX-Style | Min to max). \"The book rounds; the numbers are the same.\"",
+  "assumptions": [
+   "Book rounds sqrt(0.54)=0.7348 UP to 0.74 (per Katydid test comment)",
+   "With fewer than four contributors Fischer recommends the worst-case result"
+  ]
+ },
+ {
+  "id": "fischer_fig14_11_8_15_ground_plate",
+  "original_citation": "B. R. Fischer, Mechanical Tolerance Stackup and Analysis, 2nd ed., Figure 14.11 (ground plate to enclosure, option 1) / Figure 8.15 report form (13 lines)",
+  "provenance": "secondary: open-source repo test fixtures (numbers only); book not opened. Line descriptions other than lines 3 and 11 not given by the repos; zero-nominal lines are tolerance-only (GD&T/shift) contributors whose sign does not affect WC/RSS",
+  "urls_opened": [
+   "https://raw.githubusercontent.com/Foadsf/freecad-nxstyle/HEAD/tests/test_stackup.py",
+   "https://raw.githubusercontent.com/Foadsf/Katydid/HEAD/tests/test_tolerance.py"
+  ],
+  "units": "mm",
+  "contributors": [
+   {
+    "name": "line 1",
+    "nominal": 0.0,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 2",
+    "nominal": 0.0,
+    "plus_tol": 0.29,
+    "minus_tol": 0.29,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 3: Edge of enclosure - datum B",
+    "nominal": 8.5,
+    "plus_tol": 0,
+    "minus_tol": 0,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 4",
+    "nominal": 0.0,
+    "plus_tol": 0.2,
+    "minus_tol": 0.2,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 5",
+    "nominal": 0.0,
+    "plus_tol": 0.0,
+    "minus_tol": 0.0,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 6",
+    "nominal": 0.0,
+    "plus_tol": 0.0,
+    "minus_tol": 0.0,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 7",
+    "nominal": 0.0,
+    "plus_tol": 0.665,
+    "minus_tol": 0.665,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 8",
+    "nominal": 0.0,
+    "plus_tol": 0.225,
+    "minus_tol": 0.225,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 9",
+    "nominal": 0.0,
+    "plus_tol": 0.1,
+    "minus_tol": 0.1,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 10",
+    "nominal": 0.0,
+    "plus_tol": 0.0,
+    "minus_tol": 0.0,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 11: Datum B - edge of ground plate",
+    "nominal": 6.0,
+    "plus_tol": 0,
+    "minus_tol": 0,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 12",
+    "nominal": 0.0,
+    "plus_tol": 0.5,
+    "minus_tol": 0.5,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "line 13",
+    "nominal": 0.0,
+    "plus_tol": 0.15,
+    "minus_tol": 0.15,
+    "direction": 1,
+    "sensitivity": 1.0
+   }
+  ],
+  "results": {
+   "nominal_gap": 2.5,
+   "worst_case": {
+    "plus_minus": 2.63,
+    "min": -0.13,
+    "max": 5.13
+   },
+   "rss": {
+    "plus_minus": 1.0721,
+    "min": 1.4279,
+    "max": 3.5721
+   },
+   "adjusted_rss": {
+    "factor": 1.5,
+    "plus_minus": 1.6082,
+    "min": 0.8918,
+    "max": 4.1082
+   },
+   "percent_contribution_wc_rounded": [
+    19,
+    11,
+    0,
+    8,
+    0,
+    0,
+    25,
+    9,
+    4,
+    0,
+    0,
+    19,
+    6
+   ],
+   "active_contributors": 8,
+   "requirement": "gap >= 0: worst case FAILS, RSS OK"
+  },
+  "verbatim_quote": "self.assertEqual(round(r.worst_case, 4), 2.6300) ... [-0.13, 5.13] ... round(r.rss, 4), 1.0721 ... [1.4279, 3.5721] ... round(r.adjusted, 4), 1.6082 ... [0.8918, 4.1082] ... [19, 11, 0, 8, 0, 0, 25, 9, 4, 0, 0, 19, 6]  # \"Percent Contrib\"  (Katydid); docs: \"the 13-line ground plate assembly of his figure 14.11 (worst case −0.13, RSS ±1.0721, adjusted ±1.6082)\" (freecad-nxstyle)",
+  "assumptions": [
+   "Percent contribution = t_i / sum(t_i) (worst-case share)",
+   "Adjusted RSS factor 1.5"
+  ]
+ },
+ {
+  "id": "drake_handbook_ch9_motor_assembly",
+  "original_citation": "P. J. Drake Jr. (ed.), Dimensioning and Tolerancing Handbook, McGraw-Hill, 1999, Chapter 9 (motor assembly 1-D stack; Chase/Greenwood-style WC, RSS, MRSS); as reproduced in dimstack tests",
+  "provenance": "secondary: dimstack (phcreery) unit test 'a copy Dimensioning and Tolerancing Handbook by McGraw Hill, Chapter 9'. Expected values are the library's asserted numbers, not quoted book text; the MRSS factor 1.3252 for this example is independently stated in freecad-nxstyle's test. Book not opened.",
+  "urls_opened": [
+   "https://files.pythonhosted.org/packages/91/94/ff0f0020535846f520b068659ecfc1c206df84ff042b0bfd423b93f00a83/dimstack-0.9.0.tar.gz (tests/test_McGrawHill.py, src/dimstack/calc.py)",
+   "https://raw.githubusercontent.com/phcreery/dimstack/HEAD/tests/test_McGrawHill.py",
+   "https://raw.githubusercontent.com/Foadsf/freecad-nxstyle/HEAD/tests/test_stackup.py"
+  ],
+  "units": "inch",
+  "sign_note": "In dimstack the -direction dims are coded as nom=-0.375 tol(+0,-0.031) and nom=-3.019 tol(+0.012,-0); reproducing the asserted mean 0.0615 requires the tolerance to apply to the absolute dimension, i.e. A = 0.375 +0/-0.031 and J = 3.019 +0.012/-0 subtracted (verified numerically). Nominal-of-nominals = 0.064; mean (midpoint) gap = 0.0615.",
+  "contributors": [
+   {
+    "name": "A Screw thread length",
+    "nominal": 0.375,
+    "plus_tol": 0.0,
+    "minus_tol": 0.031,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "B Washer length",
+    "nominal": 0.032,
+    "plus_tol": 0.002,
+    "minus_tol": 0.002,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "C Inner bearing cap turned length",
+    "nominal": 0.06,
+    "plus_tol": 0.003,
+    "minus_tol": 0.003,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "D Bearing length",
+    "nominal": 0.438,
+    "plus_tol": 0.0,
+    "minus_tol": 0.015,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "E Spacer turned length",
+    "nominal": 0.12,
+    "plus_tol": 0.005,
+    "minus_tol": 0.005,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "F Rotor length",
+    "nominal": 1.5,
+    "plus_tol": 0.01,
+    "minus_tol": 0.004,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "G Spacer turned length",
+    "nominal": 0.12,
+    "plus_tol": 0.005,
+    "minus_tol": 0.005,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "H Bearing length",
+    "nominal": 0.438,
+    "plus_tol": 0.0,
+    "minus_tol": 0.015,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "I Pulley casting length",
+    "nominal": 0.45,
+    "plus_tol": 0.007,
+    "minus_tol": 0.007,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "J Shaft turned length",
+    "nominal": 3.019,
+    "plus_tol": 0.012,
+    "minus_tol": 0.0,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "K Tapped hole depth",
+    "nominal": 0.3,
+    "plus_tol": 0.03,
+    "minus_tol": 0.03,
+    "direction": 1,
+    "sensitivity": 1.0
+   }
+  ],
+  "results": {
+   "nominal_gap_from_nominals": 0.064,
+   "mean_gap": 0.0615,
+   "worst_case": {
+    "plus_minus": 0.0955,
+    "min": -0.034,
+    "max": 0.157
+   },
+   "rss": {
+    "plus_minus": 0.03808,
+    "min": 0.02342,
+    "max": 0.09958
+   },
+   "mrss": {
+    "formula": "C_f = 0.5*(T_wc - T_rss)/(T_rss*(sqrt(n)-1)) + 1; T_mrss = C_f*T_rss",
+    "n": 11,
+    "C_f": 1.3252,
+    "plus_minus": 0.05047,
+    "min": 0.011,
+    "max": 0.112
+   }
+  },
+  "verbatim_quote": "WC ... nominal), 0.0615) ... tolerance.T / 2), 0.0955) ... abs_lower, 5), -0.034) ... abs_upper, 3), 0.157); RSS ... T / 2), 0.03808) ... abs_lower), 0.02342) ... abs_upper), 0.09958); MRSS ... T / 2), 0.05047) ... abs_lower, 3), 0.011) ... abs_upper, 3), 0.112)  | freecad-nxstyle: \"# Drake, Dimensioning and Tolerancing Handbook ch. 9: t_wc .0955, t_rss .0381, n 11 -> 1.3252\"",
+  "assumptions": [
+   "Component tolerances = +/-3 sigma (dimstack RSS docstring quoting Handbook Eq. 9.11)",
+   "RSS/MRSS centred on midpoint (mean) gap",
+   "MRSS correction factor per Drake ch. 9"
+  ]
+ },
+ {
+  "id": "mitcalc_1d_demo_shaft_case",
+  "original_citation": "MITCalc, Tolerance Analysis 1D (tolanalysis1d) user-interface demonstration example (https://www.mitcalc.com/doc/tolanalysis1d/help/en/tolanalysis1d.htm, per dimstack acknowledgements)",
+  "provenance": "secondary: dimstack test 'a copy of MITCalc User Interface diagram'; MITCalc page not opened. Values are dimstack's asserted numbers. NOTE dimstack README/docs example of the same stack omits 'f' and has a sign error (gives 0.1 +/-0.357...), use the test version.",
+  "urls_opened": [
+   "https://files.pythonhosted.org/packages/91/94/ff0f0020535846f520b068659ecfc1c206df84ff042b0bfd423b93f00a83/dimstack-0.9.0.tar.gz (tests/test_mitcalc.py)"
+  ],
+  "units": "mm",
+  "contributors": [
+   {
+    "name": "a Shaft",
+    "nominal": 208,
+    "plus_tol": 0.036,
+    "minus_tol": 0.036,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "b Retainer ring",
+    "nominal": 1.75,
+    "plus_tol": 0.0,
+    "minus_tol": 0.06,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "c Bearing",
+    "nominal": 23,
+    "plus_tol": 0.0,
+    "minus_tol": 0.12,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "d Bearing Sleeve",
+    "nominal": 20,
+    "plus_tol": 0.026,
+    "minus_tol": 0.026,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "e Case",
+    "nominal": 200,
+    "plus_tol": 0.145,
+    "minus_tol": 0.145,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "f Bearing Sleeve",
+    "nominal": 20,
+    "plus_tol": 0.026,
+    "minus_tol": 0.026,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "g Bearing",
+    "nominal": 23,
+    "plus_tol": 0.0,
+    "minus_tol": 0.12,
+    "direction": -1,
+    "sensitivity": 1.0
+   }
+  ],
+  "process_data": {
+   "a Shaft": "normal, coded assume_normal_dist_shifted(6, 0.25): Cp=2 (tol = +/-6 sigma): sigma=0.006, mean shift k=0.25, Cpk=1.5, sigma_eff=0.008",
+   "others": "tol = +/-3 sigma normal, centred"
+  },
+  "results": {
+   "nominal_gap_from_nominals": 0.25,
+   "nominal_limits_form": "0.25 +0.533/-0.233",
+   "mean_gap": 0.4,
+   "worst_case": {
+    "plus_minus": 0.383,
+    "min": 0.017,
+    "max": 0.783
+   },
+   "rss": {
+    "plus_minus": 0.17825
+   },
+   "six_sigma_at_4_5": {
+    "formula": "sigma_asm = sqrt(sum sigma_eff_i^2); T = 4.5*sigma_asm",
+    "sigma": 0.05874,
+    "plus_minus": 0.26433,
+    "min": 0.13567,
+    "max": 0.66433
+   },
+   "spec": [
+    0.05,
+    0.8
+   ]
+  },
+  "verbatim_quote": "Closed ... nominal), 0.25) ... tolerance.upper), 0.533) ... tolerance.lower), -0.233); WC ... nominal), 0.4) ... T / 2), 0.383) ... abs_lower), 0.017) ... abs_upper), 0.783); RSS ... T / 2), 0.17825); SixSigma(stack, at=4.5) ... T / 2), 0.26433) ... std_dev, 6), 0.05874) ... abs_lower), 0.13567) ... abs_upper), 0.66433)",
+  "assumptions": [
+   "tolerances +/-3 sigma except shaft (Cp=2, k=0.25)",
+   "Six-sigma result uses effective sigma = T/(6 Cpk)"
+  ]
+ },
+ {
+  "id": "newconceptzdesign_my_first_stackup",
+  "original_citation": "newconceptzdesign.com, 'Tutorial - My first stackup' (stackups.py tutorial): PN16/NJ210E gap between cover and bearing (shaft pushed rt.)",
+  "provenance": "secondary: dimstack test 'a copy of \"My First Stackup\" in newconceptzdesign'; tutorial page not opened. Small 3-contributor case; statistical value labelled SixSigma in dimstack equals plain RSS.",
+  "urls_opened": [
+   "https://files.pythonhosted.org/packages/91/94/ff0f0020535846f520b068659ecfc1c206df84ff042b0bfd423b93f00a83/dimstack-0.9.0.tar.gz (tests/test_newconceptzdesigns.py)"
+  ],
+  "units": "inch",
+  "contributors": [
+   {
+    "name": "PN16 Mounting face to rt. end",
+    "nominal": 0.319,
+    "plus_tol": 0.005,
+    "minus_tol": 0.005,
+    "direction": -1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "PN07 Overall width",
+    "nominal": 10.486,
+    "plus_tol": 0.01,
+    "minus_tol": 0.01,
+    "direction": 1,
+    "sensitivity": 1.0
+   },
+   {
+    "name": "PN16 Mounting face to rt. end",
+    "nominal": 0.319,
+    "plus_tol": 0.005,
+    "minus_tol": 0.005,
+    "direction": -1,
+    "sensitivity": 1.0
+   }
+  ],
+  "results": {
+   "nominal_gap": 9.848,
+   "worst_case": {
+    "plus_minus": 0.02,
+    "min": 9.828,
+    "max": 9.868
+   },
+   "statistical": {
+    "plus_minus": 0.0122,
+    "min": 9.8358,
+    "max": 9.8602,
+    "equals_rss": "sqrt(0.005^2+0.010^2+0.005^2)=0.012247"
+   }
+  },
+  "verbatim_quote": "Closed.nominal), 9.8480) ... T / 2), 0.0200) ... abs_lower), 9.8280) ... abs_upper), 9.8680) ... SixSigma ... T / 2, 4), 0.0122) ... abs_lower, 4), 9.8358) ... abs_upper, 4), 9.8602)",
+  "assumptions": [
+   "Fewer than 4 contributors (statistical result not really appropriate)",
+   "Repo comment '# times 2 !?!?' on sigma assertion shows the author was unsure of the sigma convention"
+  ]
+ },
+ {
+  "id": "drake_handbook_ch12_sensitivities_partial",
+  "original_citation": "P. J. Drake Jr. (ed.), Dimensioning and Tolerancing Handbook, McGraw-Hill, 1999, 'Chapter 12-12' (stack with non-unit sensitivities a_i, linearised 2-D loop)",
+  "provenance": "secondary + PARTIAL: dimstack test; only WC asserted. Inline comments give the book's values (0.0719, 0.0967, -0.0248) which differ slightly from the library's (0.07201, 0.09763, -0.02561), presumably from rounding of sensitivities. Use with loose tolerance or as sensitivity test only.",
+  "urls_opened": [
+   "https://files.pythonhosted.org/packages/91/94/ff0f0020535846f520b068659ecfc1c206df84ff042b0bfd423b93f00a83/dimstack-0.9.0.tar.gz (tests/test_McGrawHill.py)"
+  ],
+  "units": "inch",
+  "contributors": [
+   {
+    "name": "A",
+    "nominal": 0.875,
+    "plus_tol": 0.01,
+    "minus_tol": 0.01,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -0.5146
+   },
+   {
+    "name": "B",
+    "nominal": 1.625,
+    "plus_tol": 0.02,
+    "minus_tol": 0.02,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": 0.1567
+   },
+   {
+    "name": "C",
+    "nominal": 1.7,
+    "plus_tol": 0.012,
+    "minus_tol": 0.012,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": 0.418
+   },
+   {
+    "name": "D",
+    "nominal": 0.875,
+    "plus_tol": 0.01,
+    "minus_tol": 0.01,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -1.0
+   },
+   {
+    "name": "E",
+    "nominal": 2.625,
+    "plus_tol": 0.02,
+    "minus_tol": 0.02,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -0.054
+   },
+   {
+    "name": "F",
+    "nominal": 7.875,
+    "plus_tol": 0.03,
+    "minus_tol": 0.03,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": 0.4372
+   },
+   {
+    "name": "G",
+    "nominal": 4.125,
+    "plus_tol": 0.01,
+    "minus_tol": 0.01,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": 1.0
+   },
+   {
+    "name": "H",
+    "nominal": 1.125,
+    "plus_tol": 0.02,
+    "minus_tol": 0.02,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -0.9956
+   },
+   {
+    "name": "J",
+    "nominal": 3.625,
+    "plus_tol": 0.015,
+    "minus_tol": 0.015,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -0.753
+   },
+   {
+    "name": "K",
+    "nominal": 5.125,
+    "plus_tol": 0.02,
+    "minus_tol": 0.02,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -0.4006
+   },
+   {
+    "name": "M",
+    "nominal": 1.0,
+    "plus_tol": 0.01,
+    "minus_tol": 0.01,
+    "direction": "sign carried in sensitivity",
+    "sensitivity": -1.0914
+   }
+  ],
+  "results": {
+   "nominal_gap_library": 0.07201,
+   "nominal_gap_book": 0.0719,
+   "worst_case": {
+    "plus_minus_library": 0.09763,
+    "plus_minus_book": 0.0967,
+    "min_library": -0.02561,
+    "min_book": -0.0248
+   },
+   "rss_computed_not_stated": 0.03379
+  },
+  "verbatim_quote": "WC(McGrawHill_2.stack).nominal), 0.07201)  # 0.0719 ... tolerance.T / 2), 0.09763)  # 0.0967 ... abs_lower, 5), -0.02561)  # -0.0248",
+  "assumptions": [
+   "gap = sum a_i*d_i; WC = sum |a_i| t_i; RSS value 0.03379 is my computation, not stated by source"
+  ]
+ }
+]
