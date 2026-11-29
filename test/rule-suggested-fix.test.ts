@@ -29,3 +29,17 @@ describe("rule suggested-fix", () => {
     expect(run(s)[0]!.fix).toMatch(/instead of hand-placed tape/);
   });
 });
+
+describe("suggested-fix: message vs fix", () => {
+  it("message states what is wrong and the shortfall; fix is the action only", () => {
+    const ko = checkTolerances({ stacks: [pocket(0.3, 0.3, { min: 0, label: "보드가 들어가야 해요" })] }).findings.find((f) => f.ruleId === "suggested-fix")!;
+    expect(ko.message).not.toBe(ko.fix);
+    expect(ko.message).toContain("필요한 최소 0.00mm보다 0.10mm 모자라요");
+    expect(ko.message).toContain("통계로 보면 0.08mm 여유가 있어요");
+    expect(ko.fix).toMatch(/^틈을 0\.10mm 넓히면 모두 맞아요/);
+    expect(ko.fix).not.toContain("모자라요");
+    const en = run(pocket(0.3, 0.3, { min: 0, label: "x", labelEn: "board must fit" }))[0]!;
+    expect(en.message).toContain("falls 0.10 mm short of the required minimum 0.00 mm");
+    expect(en.fix).not.toContain("short");
+  });
+});
