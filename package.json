@@ -1,0 +1,49 @@
+{
+  "name": "tolerance-stack",
+  "version": "0.1.0",
+  "description": "Tolerance stack-up analysis for small devices: worst case, RSS, modified RSS and seeded Monte Carlo, with plain-language findings (ko/en).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CONTRACT.md",
+    "LICENSE",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "example": "npm run build && node examples/run-sam.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1dyne/tolerance-stack.git"
+  },
+  "keywords": [
+    "tolerance",
+    "stack-up",
+    "rss",
+    "monte-carlo",
+    "worst-case",
+    "hardware",
+    "3d-printing"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
