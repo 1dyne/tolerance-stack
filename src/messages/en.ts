@@ -1,6 +1,6 @@
 import type { Messages, Ctx } from "./types.js";
 import type { StackAnalysis } from "../types.js";
-import { n2, pct, per100 } from "./format.js";
+import { n2, pct, perBase } from "./format.js";
 
 const reqText = (a: StackAnalysis) => {
   const q = a.requirement;
@@ -13,7 +13,7 @@ const reqText = (a: StackAnalysis) => {
 const mcSentence = (a: StackAnalysis) => {
   const p = a.monteCarlo?.outOfSpec;
   if (p == null) return "";
-  return p === 0 ? " The simulation found no build that fails." : ` In the simulation about ${per100(p)} of every 100 builds do not fit.`;
+  return p === 0 ? " The simulation found no build that fails." : (() => { const { n, base } = perBase(p); return ` In the simulation about ${n} of every ${base.toLocaleString("en-US")} builds do not fit.`; })();
 };
 
 export const en: Messages = {
