@@ -13,7 +13,7 @@ const reqText = (a: StackAnalysis) => {
 const mcSentence = (a: StackAnalysis) => {
   const p = a.monteCarlo?.outOfSpec;
   if (p == null) return "";
-  return p === 0 ? " 시뮬레이션에서는 맞지 않는 경우가 나오지 않았어요." : (() => { const { n, base } = perBase(p); return ` 시뮬레이션으로 ${base === 10000 ? "1만" : base}개를 만들면 약 ${n}개가 맞지 않아요.`; })();
+  return p === 0 ? " 시뮬레이션에서는 맞지 않는 경우가 나오지 않았어요." : (() => { const { n, base } = perBase(p); return ` 시뮬레이션으로 ${base === 10000 ? "1만 " : base}개를 만들면 약 ${n}개가 맞지 않아요.`; })();
 };
 
 export const ko: Messages = {
