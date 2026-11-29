@@ -15,7 +15,8 @@ describe("Samantha stock scale example", () => {
     const f = by("board-in-pocket").find((x) => x.ruleId === "fit-fails")!;
     expect(f.severity).toBe("blocked");
     expect(r.analyses[0]!.contributions[0]!.id).toBe("lip-position");
-    expect(f.fix).toContain("테이프 대신");
+    expect(f.message).toBe("받침대 자리가 맞지 않아 보드가 끼거나, USB를 꽂을 때 보드가 뒤로 밀려요. 100개를 만들면 약 10개가 그래요.");
+    expect(f.fix).toBe("테이프로 붙이는 대신, 자리를 잡아 주는 턱이나 홈을 출력해 넣어요.");
   });
   it("printed ledge instead of tape: down to a warning (most builds fit)", () => {
     const sev = by("board-in-pocket-printed-ledge").filter((x) => x.ruleId.startsWith("fit-")).map((x) => x.severity);

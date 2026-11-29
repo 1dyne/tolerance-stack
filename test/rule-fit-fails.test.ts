@@ -13,7 +13,8 @@ describe("rule fit-fails", () => {
     expect(f).toHaveLength(1);
     expect(f[0]!.severity).toBe("blocked");
     expect(f[0]!.affected).toContain("pocket.pocket");
-    expect(f[0]!.message).toContain("통계로 봐도");
+    expect(f[0]!.message).toMatch(/^틈이 모자라요\. \d+개를 만들면 약 \d+개는 ‘들어가야 해요’를 못 지켜요\.$/);
+    expect(f[0]!.evidence).toContain("통계(RSS 3σ) −0.08~1.08mm");
     expect(f[0]!.fix).toBeTruthy();
   });
   it("only warning for a 'should' requirement", () => {
@@ -28,6 +29,7 @@ describe("rule fit-fails", () => {
   it("max side uses maxKind / maxLabel", () => {
     const f = run(pocket(0.5, 0.3, { min: -5, max: 0.6, label: "들어감", maxLabel: "덜컹거림", maxKind: "should" }));
     expect(f[0]!.severity).toBe("warning");
-    expect(f[0]!.message).toContain("덜컹거림");
+    expect(f[0]!.message).toContain("틈이 너무 커요");
+    expect(f[0]!.evidence).toContain("덜컹거림");
   });
 });

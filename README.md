@@ -64,7 +64,7 @@ type Contributor = DimensionContributor | ThermalContributor;
 
 type DimensionContributor = {
   kind?: "dimension";
-  id: string; label?: string;               // `name` is accepted as an alias for label
+  id: string; label?: string; labelEn?: string;  // `name` is accepted as an alias for label
   nominal: number;
   tolerance?: number | { plus: number; minus: number };  // part lies in [nominal − minus, nominal + plus]
   preset?: string;                          // used when tolerance is absent (see §4)
@@ -93,6 +93,8 @@ type Requirement = {
   kind?: "must" | "should";                 // default "must"
   maxLabel?: string; maxLabelEn?: string;   // the max side can protect something else…
   maxKind?: "must" | "should";              // …with its own severity
+  failText?: string;                        // what a person sees when it fails, one 해요체 sentence
+  failTextEn?: string;                      // e.g. "the board jams or slides back" (clause, no full stop)
 };
 ```
 
@@ -192,6 +194,14 @@ in every message ("about 2 of every 1,000 builds do not fit") but does not chang
 | `suggested-fix` | info | any worst-case violation. `message` gives the shortfall per side (worst case and statistical, in mm). `fix` gives the action only. Options: open/close the gap by X (all builds, and the smaller X for most builds); tighten the biggest contributor from ±a to ±b; when the window is narrower than the tolerance sum or tightening alone is not enough, a locating feature (slot, ledge, dowel) or a fit adjustable at assembly (slotted hole + screw) instead of hand-placed tape | arithmetic on the stack |
 | `top-contributor` | info | always, when anything varies | arithmetic on the stack |
 | `assumed-tolerance` | info | the stack uses preset or material values flagged `assumption: true`, or carries `assumed` notes (e.g. from `quickFit`). Evidence names presets for people, not by id | flags on the presets |
+
+**Message form.** The `nominal-fails`, `fit-fails` and `fit-fails-sometimes` messages are written for a phone
+screen and a reader with no engineering background. They are at most two short everyday sentences: what goes
+wrong (the requirement's `failText` when given, otherwise "틈이 모자라요 / 틈이 너무 커요") and how often ("100개를
+만들면 약 10개가 그래요"). Titles, requirement labels, the worst-case, statistical and modified-RSS ranges and the
+Monte Carlo count are all in `evidence`. `fix` is the action in one or two sentences, most practical option
+first: a locating feature when a hand-placed part is involved, then the gap change, then tightening one part.
+English uses `labelEn` / `failTextEn` / `titleEn`.
 
 Korean messages choose particles (을/를, 이/가, 은/는, 과/와, 으로/로, 이에요/예요) from the last sound of the
 word, including numbers, units (mm, kg, %, σ) and Latin ids. The helper is exported as `josa(word, pair)` and

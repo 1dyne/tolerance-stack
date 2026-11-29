@@ -1,6 +1,13 @@
 {
   "about": "Samantha stock scale (ATOMS3 Lite on a header over an HX711 board, 5 kg bar load cell, printed body 88×58×21 mm, taped L-bracket behind the board, scale plate on top). Nominal geometry from 1dyne/vibe-forge apps/web/lib/bench/sam-seed.json (set_product_form shape/internals, set_housing_plan regions). Printed-part tolerances use that housing plan's own toleranceMm = 0.3. Everything marked 'assumption' in a note has not been measured or sourced. Coordinates: y from the outer face of the front wall towards the back, z from the bottom of the body.",
-  "settings": { "sigma": 3, "mrssFactor": 1.5, "monteCarlo": { "samples": 20000, "seed": 1 } },
+  "settings": {
+    "sigma": 3,
+    "mrssFactor": 1.5,
+    "monteCarlo": {
+      "samples": 20000,
+      "seed": 1
+    }
+  },
   "stacks": [
     {
       "id": "board-in-pocket",
@@ -8,14 +15,49 @@
       "titleEn": "Board between the front wall and the bracket lip",
       "note": "Loop along y: lip face position − front wall thickness − board depth. The lip is the raised edge of the taped L-bracket (받침대) behind the board. Seed: wall inner face y=27 (outer 29), board y 2.5…26.5, so lip face 26.5 mm from the outer front face; nominal play 0.5 mm.",
       "contributors": [
-        { "id": "lip-position", "label": "받침대 턱 위치 (손으로 붙임)", "nominal": 26.5, "tolerance": 0.5, "distribution": { "kind": "uniform" }, "adjustable": true, "direction": 1,
-          "note": "assumption: placed by hand and fixed with double-sided tape; ±0.5 mm, any value equally likely. Measure 5 trial placements to replace it." },
-        { "id": "front-wall", "label": "앞벽 두께", "nominal": 2.0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "board-depth", "label": "ATOMS3 Lite 깊이 (24mm)", "nominal": 24.0, "preset": "module-outline", "direction": -1, "note": "24 mm nominal confirmed from M5Stack's own CAD (m5stack/M5_Hardware Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl, bounding box 24.0 × 24.0 × 9.507 mm, read 2026-11-29). The CAD has no tolerance: ± comes from the module-outline preset (assumption)" }
+        {
+          "id": "lip-position",
+          "label": "받침대 턱 위치 (손으로 붙임)",
+          "labelEn": "bracket lip position (taped by hand)",
+          "nominal": 26.5,
+          "tolerance": 0.5,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "adjustable": true,
+          "direction": 1,
+          "note": "assumption: placed by hand and fixed with double-sided tape; ±0.5 mm, any value equally likely. Measure 5 trial placements to replace it."
+        },
+        {
+          "id": "front-wall",
+          "label": "앞벽 두께",
+          "labelEn": "front wall thickness",
+          "nominal": 2.0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "board-depth",
+          "label": "ATOMS3 Lite 깊이 (24mm)",
+          "labelEn": "ATOMS3 Lite depth (24 mm)",
+          "nominal": 24.0,
+          "preset": "module-outline",
+          "direction": -1,
+          "note": "24 mm nominal confirmed from M5Stack's own CAD (m5stack/M5_Hardware Products/C124_AtomS3-Lite/Structures/AtomS3-Lite.stl, bounding box 24.0 × 24.0 × 9.507 mm, read 2026-11-29). The CAD has no tolerance: ± comes from the module-outline preset (assumption)"
+        }
       ],
       "requirement": {
-        "min": 0, "label": "보드가 받침대에 밀리지 않고 들어가야 해요", "labelEn": "board must go in without the bracket pushing on it", "kind": "must",
-        "max": 1.0, "maxLabel": "USB를 꽂을 때 보드가 뒤로 많이 밀리지 않아야 해요", "maxLabelEn": "board must not slide back far when the USB plug is pushed in", "maxKind": "should"
+        "min": 0,
+        "label": "보드가 받침대에 밀리지 않고 들어가야 해요",
+        "labelEn": "board must go in without the bracket pushing on it",
+        "kind": "must",
+        "max": 1.0,
+        "maxLabel": "USB를 꽂을 때 보드가 뒤로 많이 밀리지 않아야 해요",
+        "maxLabelEn": "board must not slide back far when the USB plug is pushed in",
+        "maxKind": "should",
+        "failText": "받침대 자리가 맞지 않아 보드가 끼거나, USB를 꽂을 때 보드가 뒤로 밀려요",
+        "failTextEn": "the bracket pinches the board, or the board slides back when USB is plugged in"
       }
     },
     {
@@ -24,13 +66,44 @@
       "titleEn": "(Proposed fix) Bracket lip printed into the body",
       "note": "Same loop as board-in-pocket, but the lip is a ledge printed in the body (tolerance 0.3 like the rest of the body) instead of a taped part placed by hand, with the same 0.5 mm nominal play. Not part of the built device.",
       "contributors": [
-        { "id": "lip-position", "label": "출력한 턱 위치", "nominal": 26.5, "tolerance": 0.3, "direction": 1, "note": "printed ledge, sam-seed body toleranceMm 0.3" },
-        { "id": "front-wall", "label": "앞벽 두께", "nominal": 2.0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "board-depth", "label": "ATOMS3 Lite 깊이 (24mm)", "nominal": 24.0, "preset": "module-outline", "direction": -1 }
+        {
+          "id": "lip-position",
+          "label": "출력한 턱 위치",
+          "labelEn": "printed ledge position",
+          "nominal": 26.5,
+          "tolerance": 0.3,
+          "direction": 1,
+          "note": "printed ledge, sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "front-wall",
+          "label": "앞벽 두께",
+          "labelEn": "front wall thickness",
+          "nominal": 2.0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "board-depth",
+          "label": "ATOMS3 Lite 깊이 (24mm)",
+          "labelEn": "ATOMS3 Lite depth (24 mm)",
+          "nominal": 24.0,
+          "preset": "module-outline",
+          "direction": -1
+        }
       ],
       "requirement": {
-        "min": 0, "label": "보드가 턱에 밀리지 않고 들어가야 해요", "labelEn": "board must go in without the ledge pushing on it", "kind": "must",
-        "max": 1.0, "maxLabel": "USB를 꽂을 때 보드가 뒤로 많이 밀리지 않아야 해요", "maxLabelEn": "board must not slide back far when the USB plug is pushed in", "maxKind": "should"
+        "min": 0,
+        "label": "보드가 턱에 밀리지 않고 들어가야 해요",
+        "labelEn": "board must go in without the ledge pushing on it",
+        "kind": "must",
+        "max": 1.0,
+        "maxLabel": "USB를 꽂을 때 보드가 뒤로 많이 밀리지 않아야 해요",
+        "maxLabelEn": "board must not slide back far when the USB plug is pushed in",
+        "maxKind": "should",
+        "failText": "턱 자리가 맞지 않아 보드가 끼거나, USB를 꽂을 때 보드가 뒤로 밀려요",
+        "failTextEn": "the ledge pinches the board, or the board slides back when USB is plugged in"
       }
     },
     {
@@ -39,15 +112,81 @@
       "titleEn": "USB notch height vs the USB-C receptacle (bottom edge clearance)",
       "note": "The notch is a U open at the top, so only the bottom edge can catch. Loop along z: floor + tape + bracket height + receptacle centre above board bottom − shell half-height − (notch centre − notch half-height). Notch 13×6 mm centred at z=17 (sam-seed feature 'USB-C 홈'). The receptacle centre height 8.2 mm above the board bottom is the value implied by the seed's notch position, not a measurement.",
       "contributors": [
-        { "id": "floor", "label": "몸통 바닥 두께", "nominal": 2.0, "tolerance": 0.3, "direction": 1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "tape", "label": "받침대 밑 양면테이프 두께", "nominal": 0.15, "tolerance": 0.1, "distribution": { "kind": "uniform" }, "direction": 1, "note": "assumption: thin film tape. Foam tape is near 1 mm thick and would lift the board — measure the tape you use." },
-        { "id": "bracket-height", "label": "받침대 높이", "nominal": 6.8, "tolerance": 0.3, "direction": 1, "note": "sam-seed ped region toleranceMm 0.3" },
-        { "id": "usb-centre-on-board", "label": "보드 밑면에서 USB 단자 중심까지", "nominal": 8.2, "preset": "module-outline", "direction": 1, "note": "assumption: derived from the seed's notch position (17 − 8.8), not measured on the module" },
-        { "id": "plug-shell-half", "label": "USB-C 플러그 금속부 높이의 절반", "nominal": 1.25, "tolerance": 0.1, "direction": -1, "note": "assumption: shell about 2.5 mm tall; check the USB Type-C Cable and Connector Specification (plug shell outline)" },
-        { "id": "notch-centre", "label": "홈 중심 높이", "nominal": 17.0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "notch-half-height", "label": "홈 높이의 절반", "nominal": 3.0, "tolerance": 0.15, "direction": 1, "note": "half of 6 ± 0.3" }
+        {
+          "id": "floor",
+          "label": "몸통 바닥 두께",
+          "labelEn": "body floor thickness",
+          "nominal": 2.0,
+          "tolerance": 0.3,
+          "direction": 1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "tape",
+          "label": "받침대 밑 양면테이프 두께",
+          "labelEn": "double-sided tape under the bracket",
+          "nominal": 0.15,
+          "tolerance": 0.1,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "direction": 1,
+          "note": "assumption: thin film tape. Foam tape is near 1 mm thick and would lift the board — measure the tape you use."
+        },
+        {
+          "id": "bracket-height",
+          "label": "받침대 높이",
+          "labelEn": "bracket height",
+          "nominal": 6.8,
+          "tolerance": 0.3,
+          "direction": 1,
+          "note": "sam-seed ped region toleranceMm 0.3"
+        },
+        {
+          "id": "usb-centre-on-board",
+          "label": "보드 밑면에서 USB 단자 중심까지",
+          "labelEn": "USB centre above the board bottom",
+          "nominal": 8.2,
+          "preset": "module-outline",
+          "direction": 1,
+          "note": "assumption: derived from the seed's notch position (17 − 8.8), not measured on the module"
+        },
+        {
+          "id": "plug-shell-half",
+          "label": "USB-C 플러그 금속부 높이의 절반",
+          "labelEn": "half the USB-C plug shell height",
+          "nominal": 1.25,
+          "tolerance": 0.1,
+          "direction": -1,
+          "note": "assumption: shell about 2.5 mm tall; check the USB Type-C Cable and Connector Specification (plug shell outline)"
+        },
+        {
+          "id": "notch-centre",
+          "label": "홈 중심 높이",
+          "labelEn": "notch centre height",
+          "nominal": 17.0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "notch-half-height",
+          "label": "홈 높이의 절반",
+          "labelEn": "half the notch height",
+          "nominal": 3.0,
+          "tolerance": 0.15,
+          "direction": 1,
+          "note": "half of 6 ± 0.3"
+        }
       ],
-      "requirement": { "min": 0.2, "label": "USB 플러그가 홈 아랫변에 걸리지 않아야 해요", "labelEn": "USB plug must not catch on the bottom of the notch", "kind": "must" }
+      "requirement": {
+        "min": 0.2,
+        "label": "USB 플러그가 홈 아랫변에 걸리지 않아야 해요",
+        "labelEn": "USB plug must not catch on the bottom of the notch",
+        "kind": "must",
+        "failText": "USB 플러그가 홈 아래쪽에 걸려요",
+        "failTextEn": "the USB plug catches on the bottom of the notch"
+      }
     },
     {
       "id": "usb-notch-x",
@@ -55,12 +194,55 @@
       "titleEn": "USB notch side-to-side vs the receptacle",
       "note": "Loop along x for the tighter side: (notch half-width − shell half-width) − |board offset|. Board x position is set by hand (it rides on the HX711 header, which lies loose on the floor). Notch 13 mm wide at x=0, board centred at x=0 in the seed.",
       "contributors": [
-        { "id": "notch-half-width", "label": "홈 너비의 절반", "nominal": 6.5, "tolerance": 0.15, "direction": 1, "note": "half of 13 ± 0.3 (sam-seed toleranceMm)" },
-        { "id": "notch-position", "label": "홈 좌우 위치", "nominal": 0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "board-x", "label": "보드 좌우 위치 (손으로 놓음)", "nominal": 0, "tolerance": 1.0, "distribution": { "kind": "uniform" }, "adjustable": true, "direction": -1, "note": "assumption: hand placement ±1 mm" },
-        { "id": "plug-shell-half-width", "label": "USB-C 플러그 금속부 너비의 절반", "nominal": 4.2, "tolerance": 0.1, "direction": -1, "note": "assumption: shell about 8.4 mm wide; check the USB Type-C specification" }
+        {
+          "id": "notch-half-width",
+          "label": "홈 너비의 절반",
+          "labelEn": "half the notch width",
+          "nominal": 6.5,
+          "tolerance": 0.15,
+          "direction": 1,
+          "note": "half of 13 ± 0.3 (sam-seed toleranceMm)"
+        },
+        {
+          "id": "notch-position",
+          "label": "홈 좌우 위치",
+          "labelEn": "notch side position",
+          "nominal": 0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "board-x",
+          "label": "보드 좌우 위치 (손으로 놓음)",
+          "labelEn": "board side position (placed by hand)",
+          "nominal": 0,
+          "tolerance": 1.0,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "adjustable": true,
+          "direction": -1,
+          "note": "assumption: hand placement ±1 mm"
+        },
+        {
+          "id": "plug-shell-half-width",
+          "label": "USB-C 플러그 금속부 너비의 절반",
+          "labelEn": "half the USB-C plug shell width",
+          "nominal": 4.2,
+          "tolerance": 0.1,
+          "direction": -1,
+          "note": "assumption: shell about 8.4 mm wide; check the USB Type-C specification"
+        }
       ],
-      "requirement": { "min": 0.2, "label": "USB 플러그가 홈 옆면에 걸리지 않아야 해요", "labelEn": "USB plug must not catch on the side of the notch", "kind": "must" }
+      "requirement": {
+        "min": 0.2,
+        "label": "USB 플러그가 홈 옆면에 걸리지 않아야 해요",
+        "labelEn": "USB plug must not catch on the side of the notch",
+        "kind": "must",
+        "failText": "USB 플러그가 홈 옆쪽에 걸려요",
+        "failTextEn": "the USB plug catches on the side of the notch"
+      }
     },
     {
       "id": "plate-clearance",
@@ -68,16 +250,97 @@
       "titleEn": "Scale plate stays clear of the body under full load",
       "note": "Loop along z at the plate's lowest corner: load-cell seat height + load-cell height + plate boss height − body rim height − load-cell deflection at 5 kg − plate warp, plus thermal growth for a +0…+20 K warm-up. Seed: load cell bottom z=6, height 12.7, plate underside z=23, rim z=21, so the unloaded gap is 2.0 mm.",
       "contributors": [
-        { "id": "cell-seat", "label": "로드셀 받침 높이 (몸통)", "nominal": 6.0, "tolerance": 0.3, "direction": 1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "cell-height", "label": "로드셀 높이 12.7mm", "nominal": 12.7, "preset": "iso2768-m", "direction": 1, "note": "machined aluminium bar; general tolerance preset (assumption)" },
-        { "id": "plate-boss", "label": "저울판 밑 받침 높이", "nominal": 4.3, "tolerance": 0.3, "direction": 1, "note": "sam-seed pan toleranceMm 0.3" },
-        { "id": "rim-height", "label": "몸통 테두리 높이", "nominal": 21.0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "cell-deflection", "label": "5kg을 올렸을 때 로드셀이 휘는 양", "nominal": 0.3, "tolerance": 0.2, "distribution": { "kind": "uniform" }, "direction": -1, "note": "assumption: 0.1–0.5 mm. No datasheet could be opened. Measure: put 5 kg on the plate and read the gap with a feeler gauge." },
-        { "id": "plate-warp", "label": "저울판 모서리 휨 (출력 휨)", "nominal": 0, "tolerance": { "plus": 0.4, "minus": 0 }, "direction": -1, "note": "assumption: printed 88 mm plate corners lift 0–0.4 mm; one-sided" },
-        { "kind": "thermal", "id": "rim-thermal", "label": "몸통 테두리 열팽창 (PLA)", "material": "PLA", "lengthMm": 21.0, "deltaTMinK": 0, "deltaTMaxK": 20, "direction": -1 },
-        { "kind": "thermal", "id": "cell-thermal", "label": "로드셀 열팽창 (알루미늄)", "material": "aluminium", "lengthMm": 12.7, "deltaTMinK": 0, "deltaTMaxK": 20, "direction": 1 }
+        {
+          "id": "cell-seat",
+          "label": "로드셀 받침 높이 (몸통)",
+          "labelEn": "load-cell seat height (body)",
+          "nominal": 6.0,
+          "tolerance": 0.3,
+          "direction": 1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "cell-height",
+          "label": "로드셀 높이 12.7mm",
+          "labelEn": "load-cell height 12.7 mm",
+          "nominal": 12.7,
+          "preset": "iso2768-m",
+          "direction": 1,
+          "note": "machined aluminium bar; general tolerance preset (assumption)"
+        },
+        {
+          "id": "plate-boss",
+          "label": "저울판 밑 받침 높이",
+          "labelEn": "boss height under the plate",
+          "nominal": 4.3,
+          "tolerance": 0.3,
+          "direction": 1,
+          "note": "sam-seed pan toleranceMm 0.3"
+        },
+        {
+          "id": "rim-height",
+          "label": "몸통 테두리 높이",
+          "labelEn": "body rim height",
+          "nominal": 21.0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "cell-deflection",
+          "label": "5kg을 올렸을 때 로드셀이 휘는 양",
+          "labelEn": "load-cell deflection at 5 kg",
+          "nominal": 0.3,
+          "tolerance": 0.2,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "direction": -1,
+          "note": "assumption: 0.1–0.5 mm. No datasheet could be opened. Measure: put 5 kg on the plate and read the gap with a feeler gauge."
+        },
+        {
+          "id": "plate-warp",
+          "label": "저울판 모서리 휨 (출력 휨)",
+          "labelEn": "plate corner warp (print)",
+          "nominal": 0,
+          "tolerance": {
+            "plus": 0.4,
+            "minus": 0
+          },
+          "direction": -1,
+          "note": "assumption: printed 88 mm plate corners lift 0–0.4 mm; one-sided"
+        },
+        {
+          "kind": "thermal",
+          "id": "rim-thermal",
+          "label": "몸통 테두리 열팽창 (PLA)",
+          "labelEn": "body rim thermal growth (PLA)",
+          "material": "PLA",
+          "lengthMm": 21.0,
+          "deltaTMinK": 0,
+          "deltaTMaxK": 20,
+          "direction": -1
+        },
+        {
+          "kind": "thermal",
+          "id": "cell-thermal",
+          "label": "로드셀 열팽창 (알루미늄)",
+          "labelEn": "load-cell thermal growth (aluminium)",
+          "material": "aluminium",
+          "lengthMm": 12.7,
+          "deltaTMinK": 0,
+          "deltaTMaxK": 20,
+          "direction": 1
+        }
       ],
-      "requirement": { "min": 0, "label": "무게를 올려도 저울판이 몸통에 닿지 않아야 해요 (닿으면 무게가 틀려요)", "labelEn": "plate must not touch the body under load (touching makes the weight wrong)", "kind": "must" }
+      "requirement": {
+        "min": 0,
+        "label": "무게를 올려도 저울판이 몸통에 닿지 않아야 해요 (닿으면 무게가 틀려요)",
+        "labelEn": "plate must not touch the body under load (touching makes the weight wrong)",
+        "kind": "must",
+        "failText": "무거운 걸 올리면 저울판이 몸통에 닿아서 무게가 틀려요",
+        "failTextEn": "the plate touches the body under a heavy load and the weight reads wrong"
+      }
     },
     {
       "id": "plate-to-strip",
@@ -85,16 +348,95 @@
       "titleEn": "Gap between the scale plate and the front strip",
       "note": "Loop along y: nominal gap 1.5 mm (seed: plate y −29…−0.5, strip y 1…29) built from plate edge to its screw holes, screw play, load-cell hole positions, load-cell screw play in the body, body boss to strip pins, strip pin play, strip edge to its pins. Written as deviations around the 1.5 mm nominal.",
       "contributors": [
-        { "id": "nominal-gap", "label": "설계상 틈", "nominal": 1.5, "tolerance": 0, "direction": 1 },
-        { "id": "plate-edge-to-holes", "label": "저울판 가장자리-나사 구멍 거리", "nominal": 0, "tolerance": 0.3, "direction": -1, "note": "sam-seed pan toleranceMm 0.3" },
-        { "id": "plate-screw-play", "label": "저울판 나사(M4) 구멍 놀이", "nominal": 0, "tolerance": 0.25, "distribution": { "kind": "uniform" }, "direction": -1, "note": "assumption: clearance hole about 0.5 mm larger than the M4 screw" },
-        { "id": "cell-hole-position", "label": "로드셀 나사 구멍 위치", "nominal": 0, "preset": "iso2768-m", "direction": -1, "note": "preset is chosen by size; nominal 0 falls in the smallest band (assumption)" },
-        { "id": "cell-screw-play", "label": "로드셀 고정 나사(M5) 놀이", "nominal": 0, "tolerance": 0.25, "distribution": { "kind": "uniform" }, "direction": -1, "note": "assumption" },
-        { "id": "body-boss-to-pins", "label": "몸통 기둥-띠 핀 구멍 위치", "nominal": 0, "tolerance": 0.3, "direction": -1, "note": "sam-seed body toleranceMm 0.3" },
-        { "id": "strip-pin-play", "label": "띠 핀이 구멍에서 노는 양", "nominal": 0, "tolerance": 0.2, "distribution": { "kind": "uniform" }, "direction": -1, "note": "assumption" },
-        { "id": "strip-edge-to-pins", "label": "띠 가장자리-핀 거리", "nominal": 0, "tolerance": 0.3, "direction": -1, "note": "sam-seed brow toleranceMm 0.3" }
+        {
+          "id": "nominal-gap",
+          "label": "설계상 틈",
+          "labelEn": "designed gap",
+          "nominal": 1.5,
+          "tolerance": 0,
+          "direction": 1
+        },
+        {
+          "id": "plate-edge-to-holes",
+          "label": "저울판 가장자리-나사 구멍 거리",
+          "labelEn": "plate edge to screw holes",
+          "nominal": 0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed pan toleranceMm 0.3"
+        },
+        {
+          "id": "plate-screw-play",
+          "label": "저울판 나사(M4) 구멍 놀이",
+          "labelEn": "plate screw (M4) play",
+          "nominal": 0,
+          "tolerance": 0.25,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "direction": -1,
+          "note": "assumption: clearance hole about 0.5 mm larger than the M4 screw"
+        },
+        {
+          "id": "cell-hole-position",
+          "label": "로드셀 나사 구멍 위치",
+          "labelEn": "load-cell screw hole position",
+          "nominal": 0,
+          "preset": "iso2768-m",
+          "direction": -1,
+          "note": "preset is chosen by size; nominal 0 falls in the smallest band (assumption)"
+        },
+        {
+          "id": "cell-screw-play",
+          "label": "로드셀 고정 나사(M5) 놀이",
+          "labelEn": "load-cell screw (M5) play",
+          "nominal": 0,
+          "tolerance": 0.25,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "direction": -1,
+          "note": "assumption"
+        },
+        {
+          "id": "body-boss-to-pins",
+          "label": "몸통 기둥-띠 핀 구멍 위치",
+          "labelEn": "body boss to strip pin holes",
+          "nominal": 0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed body toleranceMm 0.3"
+        },
+        {
+          "id": "strip-pin-play",
+          "label": "띠 핀이 구멍에서 노는 양",
+          "labelEn": "strip pin play in holes",
+          "nominal": 0,
+          "tolerance": 0.2,
+          "distribution": {
+            "kind": "uniform"
+          },
+          "direction": -1,
+          "note": "assumption"
+        },
+        {
+          "id": "strip-edge-to-pins",
+          "label": "띠 가장자리-핀 거리",
+          "labelEn": "strip edge to pins",
+          "nominal": 0,
+          "tolerance": 0.3,
+          "direction": -1,
+          "note": "sam-seed brow toleranceMm 0.3"
+        }
       ],
-      "requirement": { "min": 0.5, "label": "저울판이 앞쪽 띠에 닿지 않아야 해요 (닿으면 무게가 틀려요)", "labelEn": "plate must not rub on the front strip (rubbing makes the weight wrong)", "kind": "must" }
+      "requirement": {
+        "min": 0.5,
+        "label": "저울판이 앞쪽 띠에 닿지 않아야 해요 (닿으면 무게가 틀려요)",
+        "labelEn": "plate must not rub on the front strip (rubbing makes the weight wrong)",
+        "kind": "must",
+        "failText": "저울판이 앞쪽 띠에 닿아서 무게가 틀려요",
+        "failTextEn": "the plate rubs on the front strip and the weight reads wrong"
+      }
     },
     {
       "id": "usb-plug-reach",
@@ -102,11 +444,39 @@
       "titleEn": "USB plug reaches full insertion through the wall",
       "note": "Deliberately incomplete: the cable's plug length and the receptacle's required mating depth were not measured and no datasheet could be opened. The library must skip this stack, not pass it.",
       "contributors": [
-        { "id": "plug-length", "label": "플러그 금속부 길이 (케이블마다 달라요)", "nominal": null, "direction": 1, "note": "measure the cable" },
-        { "id": "front-wall", "label": "앞벽 두께", "nominal": 2.0, "tolerance": 0.3, "direction": -1 },
-        { "id": "mating-depth", "label": "단자가 필요로 하는 삽입 깊이", "nominal": null, "direction": -1, "note": "receptacle datasheet" }
+        {
+          "id": "plug-length",
+          "label": "플러그 금속부 길이 (케이블마다 달라요)",
+          "labelEn": "plug shell length (varies by cable)",
+          "nominal": null,
+          "direction": 1,
+          "note": "measure the cable"
+        },
+        {
+          "id": "front-wall",
+          "label": "앞벽 두께",
+          "labelEn": "front wall thickness",
+          "nominal": 2.0,
+          "tolerance": 0.3,
+          "direction": -1
+        },
+        {
+          "id": "mating-depth",
+          "label": "단자가 필요로 하는 삽입 깊이",
+          "labelEn": "insertion depth the receptacle needs",
+          "nominal": null,
+          "direction": -1,
+          "note": "receptacle datasheet"
+        }
       ],
-      "requirement": { "min": 0, "label": "USB 플러그가 끝까지 들어가야 해요", "labelEn": "USB plug must insert fully", "kind": "must" }
+      "requirement": {
+        "min": 0,
+        "label": "USB 플러그가 끝까지 들어가야 해요",
+        "labelEn": "USB plug must insert fully",
+        "kind": "must",
+        "failText": "USB 플러그가 끝까지 안 들어가요",
+        "failTextEn": "the USB plug does not go in all the way"
+      }
     }
   ]
 }

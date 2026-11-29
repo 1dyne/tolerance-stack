@@ -7,7 +7,7 @@ export const assumedTolerance: Rule = {
     const cs = ctx.a.contributors.filter((c) => c.assumption);
     const notes = (ctx.locale === "en" ? ctx.stack.assumedEn ?? ctx.stack.assumed : ctx.stack.assumed) ?? [];
     if (!cs.length && !notes.length) return [];
-    const items = cs.map((c) => ({ label: c.label, basis: ctx.m.basisName(c.basis) }));
+    const items = cs.map((c) => ({ label: ctx.locale === "en" ? c.labelEn : c.label, basis: ctx.m.basisName(c.basis) }));
     return [{
       ruleId: "assumed-tolerance", severity: "info",
       affected: [ctx.a.id, ...cs.map((c) => `${ctx.a.id}.${c.id}`)],

@@ -18,8 +18,8 @@ describe("rule nominal-fails", () => {
     const n = f.filter((x) => x.ruleId === "nominal-fails");
     expect(n).toHaveLength(1);
     expect(n[0]!.severity).toBe("blocked");
-    expect(n[0]!.message).toContain("설계 치수 그대로 만들어도");
-    expect(n[0]!.message).toContain("0.60mm 이상을 벗어나요");
+    expect(n[0]!.message).toBe("설계한 크기 그대로 만들어도 틈이 모자라요. 이대로는 ‘들어가야 해요’를 지킬 수 없어요.");
+    expect(n[0]!.evidence).toContain("필요 0.60mm 이상");
     expect(f.some((x) => x.ruleId === "fit-fails" || x.ruleId === "fit-fails-sometimes")).toBe(false);
   });
   it("warning for a 'should' side", () => {

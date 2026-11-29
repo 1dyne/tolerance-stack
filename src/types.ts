@@ -56,6 +56,7 @@ export type DimensionContributor = {
   id: string;
   /** Plain words shown to people. `name` is accepted as an alias. Messages never fall back to the id when one is given. */
   label?: string;
+  labelEn?: string;
   name?: string;
   nominal: number;
   /** Give either `tolerance` or `preset`. If both are missing the stack is skipped — a missing value is never a pass. */
@@ -77,6 +78,7 @@ export type ThermalContributor = {
   kind: "thermal";
   id: string;
   label?: string;
+  labelEn?: string;
   name?: string;
   /** Built-in material id (see THERMAL_MATERIALS) or give alphaPerK directly. */
   material?: string;
@@ -107,6 +109,13 @@ export type Requirement = {
   maxLabel?: string;
   maxLabelEn?: string;
   maxKind?: "must" | "should";
+  /**
+   * What a person sees when it fails, as one everyday 해요체 sentence (e.g. "보드가 끼거나 USB를 꽂을 때 밀려요").
+   * Used as the first sentence of fit messages instead of the generic "틈이 모자라요".
+   */
+  failText?: string;
+  /** English clause, lower-case start, no full stop (e.g. "the board jams or slides back when USB is plugged in"). */
+  failTextEn?: string;
 };
 
 export type Stack = {
@@ -151,6 +160,7 @@ export type Range = { min: number; max: number };
 export type ResolvedContributor = {
   id: string;
   label: string;
+  labelEn: string;
   nominal: number;
   plus: number;
   minus: number;
@@ -167,6 +177,7 @@ export type ResolvedContributor = {
 export type Contribution = {
   id: string;
   label: string;
+  labelEn: string;
   /** |direction · sensitivity| · half-band, mm: what this dimension adds to the worst-case spread. */
   worstCaseMm: number;
   /** Share of the worst-case spread, 0–1. */

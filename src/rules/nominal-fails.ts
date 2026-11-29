@@ -15,7 +15,7 @@ export const nominalFails: Rule = {
   run(ctx) {
     const sides = classifySides(ctx).filter((s) => s.status === "nominal");
     if (!sides.length) return [];
-    const c = { ...ctx, reqLabel: joinLabels(sides) };
-    return [{ ruleId: "nominal-fails", severity: worstSeverity(sides), affected: affectedOf(ctx), message: ctx.m.nominalFails(c), evidence: ctx.m.evidence(ctx.a), fix: ctx.m.fix(c) || undefined }];
+    const c = { ...ctx, reqLabel: joinLabels(sides), sides };
+    return [{ ruleId: "nominal-fails", severity: worstSeverity(sides), affected: affectedOf(ctx), message: ctx.m.nominalFails(c), evidence: ctx.m.evidence(c), fix: ctx.m.fix(c) || undefined }];
   }
 };

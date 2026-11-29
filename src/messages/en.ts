@@ -11,12 +11,21 @@ const reqText = (a: StackAnalysis) => {
   return `at most ${n2(q.max!)} mm`;
 };
 
-const mcSentence = (a: StackAnalysis) => {
-  const p = a.monteCarlo?.outOfSpec;
-  if (p == null) return "";
-  if (p === 0) return " The simulation found no build that fails.";
+const gapWord = (c: Ctx) => {
+  const s = new Set((c.sides ?? []).map((x) => x.side));
+  return s.has("min") && s.has("max") ? "the gap is too small or too large" : s.has("max") ? "the gap is too large" : "the gap is too small";
+};
+const cap = (t: string) => t[0]!.toUpperCase() + t.slice(1);
+const firstLabel = (c: Ctx) => c.sides?.[0]?.label ?? c.reqLabel;
+const clause1 = (c: Ctx) => c.a.requirement?.failTextEn?.replace(/\.$/, "") ?? gapWord(c);
+const howOften = (c: Ctx): string | null => {
+  const p = c.a.monteCarlo?.outOfSpec;
+  if (p == null || p === 0) return null;
   const { n, base } = perBase(p);
-  return ` In the simulation about ${n} of every ${base.toLocaleString("en-US")} builds do not fit.`;
+  const count = `about ${n} of every ${base.toLocaleString("en-US")} builds`;
+  if (c.a.requirement?.failTextEn) return `That happens in ${count}.`;
+  const label = (c.sides?.length ?? 0) > 1 ? null : firstLabel(c);
+  return `${cap(count)} ${label ? `will not meet "${label}"` : "will not fit"}.`;
 };
 
 export const en: Messages = {
@@ -25,57 +34,57 @@ export const en: Messages = {
     statistical: "Statistical: errors partly cancel in real builds, so this is the range that about 99.7 % of builds fall into.",
     monteCarlo: "Simulation: the computer builds tens of thousands of random assemblies and counts how many do not fit."
   },
-  evidence(a) {
-    const mc = a.monteCarlo;
+  evidence(c) {
+    const a = c.a; const mc = a.monteCarlo;
     return [
-      `gap as designed ${n2(a.nominal)} mm`,
+      `"${c.title}"`,
+      c.reqLabel ? `"${c.reqLabel}": required ${reqText(a)}` : `required ${reqText(a)}`,
+      `as designed ${n2(a.nominal)} mm`,
       `worst case ${n2(a.worstCase.min)} to ${n2(a.worstCase.max)} mm`,
       `statistical (RSS ${a.rss.sigma}σ) ${n2(a.rss.min)} to ${n2(a.rss.max)} mm`,
       `modified RSS (×${a.mrss.factor.toFixed(2)}) ${n2(a.mrss.min)} to ${n2(a.mrss.max)} mm`,
-      mc ? `Monte Carlo ${mc.samples} runs (seed ${mc.seed})${mc.outOfSpec != null ? `: ${pct(mc.outOfSpec)} out of spec` : ""}` : null,
-      `required ${reqText(a)}`
+      mc ? `Monte Carlo ${mc.samples} runs (seed ${mc.seed})${mc.outOfSpec != null ? `: ${pct(mc.outOfSpec)} out of spec` : ""}` : null
     ].filter(Boolean).join("; ");
   },
-  nominalFails: (c: Ctx) =>
-    `"${c.title}": even built exactly to the drawing, "${c.reqLabel}" is not met. The gap is ${n2(c.a.nominal)} mm, outside the required ${reqText(c.a)}. The design itself has to change, whatever the part tolerances are.`,
-  fitFails: (c: Ctx) =>
-    `"${c.title}": "${c.reqLabel}" is not met. Not only in the worst case — even statistically the gap is ${n2(c.a.rss.min)} to ${n2(c.a.rss.max)} mm, outside the required ${reqText(c.a)}.${mcSentence(c.a)}`,
-  fitFailsSometimes: (c: Ctx) =>
-    `"${c.title}": most builds fit, some will not. Statistically the gap is ${n2(c.a.rss.min)} to ${n2(c.a.rss.max)} mm${c.rssOk === false ? " (within the stated uncertainty)" : ", which is fine"}, but in the worst case it reaches ${n2(c.a.worstCase.min)} to ${n2(c.a.worstCase.max)} mm and breaks "${c.reqLabel}" (${reqText(c.a)}).${mcSentence(c.a)}`,
+  nominalFails: (c: Ctx) => c.a.requirement?.failTextEn
+    ? `Even built exactly as drawn, ${clause1(c)}. No amount of precision in the parts changes that.`
+    : `Even built exactly as drawn, ${gapWord(c)}. As designed, "${firstLabel(c)}" cannot be met.`,
+  fitFails: (c: Ctx) => `${cap(clause1(c))}. ${howOften(c) ?? "This happens often."}`,
+  fitFailsSometimes: (c: Ctx) => {
+    const p = c.a.monteCarlo?.outOfSpec;
+    return `Most builds are fine, but sometimes ${clause1(c)}. ${p ? howOften(c) : "It only happens in the rare case where every part comes out at its worst end."}`;
+  },
   fix(c) {
-    const p = c.plan; const out: string[] = []; let option = false;
-    if (p.shiftForAll != null && p.shiftForAll !== 0) { out.push(p.shiftForAll > 0 ? `Open the gap by ${n2(p.shiftForAll)} mm and every build fits` : `Close the gap by ${n2(-p.shiftForAll)} mm and every build fits`); option = true; }
-    if (p.shiftForMost != null && p.shiftForMost !== 0 && p.shiftForMost !== p.shiftForAll) { out.push(`${p.shiftForMost > 0 ? "Opening" : "Closing"} it by ${n2(Math.abs(p.shiftForMost))} mm is enough for most builds`); option = true; }
-    if (p.tighten?.feasible) { out.push(`${option ? "Or tighten" : "Tighten"} "${p.tighten.label}" from ±${n2(p.tighten.fromHalf)} mm to ±${n2(p.tighten.toHalf)} mm`); option = true; }
-    if (p.suggestAdjustable) out.push(p.handPlaced
-      ? "Print a locating feature (slot, ledge) instead of hand-placed tape, or use a fit you can adjust at assembly (slotted hole and screw)"
-      : "Locate the two parts directly on each other (ledge, dowel pin) so the errors do not add up through many parts, or use a fit you can adjust at assembly (slotted hole and screw)");
-    return out.join(". ") + (out.length ? "." : "");
+    const p = c.plan; const opts: string[] = [];
+    const locate = p.handPlaced ? "print a ledge or slot that locates the part instead of taping it by hand" : "make the two parts locate directly on each other with a ledge or dowel pin";
+    if (p.suggestAdjustable && p.handPlaced) opts.push(locate);
+    if (p.shiftForAll != null && p.shiftForAll !== 0) opts.push(`${p.shiftForAll > 0 ? "open" : "close"} the gap by ${n2(Math.abs(p.shiftForAll))} mm and every build fits`);
+    else if (p.shiftForMost != null && p.shiftForMost !== 0) opts.push(`${p.shiftForMost > 0 ? "open" : "close"} the gap by ${n2(Math.abs(p.shiftForMost))} mm and most builds fit`);
+    if (p.tighten?.feasible) opts.push(`make "${p.tighten.labelEn}" more precise (±${n2(p.tighten.fromHalf)} → ±${n2(p.tighten.toHalf)} mm)`);
+    if (p.suggestAdjustable && !p.handPlaced) opts.push(locate);
+    return opts.slice(0, 2).map((o, i) => (i ? `Or ${o}` : cap(o)) + ".").join(" ");
   },
   suggestedFix(c) {
-    const parts = (c.sides ?? []).map((s) => {
-      const wc = s.side === "min"
-        ? `in the worst case the gap falls ${n2(s.worstCaseViolation)} mm short of the required minimum ${n2(s.limit)} mm`
-        : `in the worst case the gap is ${n2(s.worstCaseViolation)} mm over the allowed maximum ${n2(s.limit)} mm`;
-      const st = s.rssViolation > 1e-9 ? `statistically still ${n2(s.rssViolation)} mm ${s.side === "min" ? "short" : "over"}` : `statistically ${n2(-s.rssViolation)} mm to spare`;
-      return `"${s.label}": ${wc} (${st})`;
-    });
-    const narrow = c.plan.windowTooNarrow ? " The allowed window is narrower than the sum of the part tolerances, so moving one size alone cannot fix it." : "";
-    return `"${c.title}": ${parts.join(". ")}.${narrow}`;
+    const parts = (c.sides ?? []).map((s) => `${n2(s.worstCaseViolation)} mm too ${s.side === "min" ? "small" : "large"}`);
+    const narrow = c.plan.windowTooNarrow ? " Changing one size alone will not fix it." : "";
+    return `In the worst case the gap is ${parts.join(" or ")}.${narrow}`;
   },
   suggestedFixEvidence(c) {
     const p = c.plan;
     return [
+      `"${c.title}"`,
+      ...(c.sides ?? []).map((s) => `"${s.label}": worst case ${n2(s.worstCaseViolation)} mm ${s.side === "min" ? "short" : "over"}, statistical (RSS) ${s.rssViolation > 1e-9 ? `${n2(s.rssViolation)} mm ${s.side === "min" ? "short" : "over"}` : `${n2(-s.rssViolation)} mm to spare`}`),
       p.shiftForAll != null ? `gap change for all builds ${p.shiftForAll >= 0 ? "+" : ""}${n2(p.shiftForAll)} mm` : "no gap change fits all builds",
       p.shiftForMost != null ? `gap change for most builds ${p.shiftForMost >= 0 ? "+" : ""}${n2(p.shiftForMost)} mm` : null,
-      p.tighten ? `"${p.tighten.label}" ±${n2(p.tighten.fromHalf)} → ±${n2(p.tighten.toHalf)} mm${p.tighten.feasible ? "" : " (not enough alone)"}` : null
+      p.tighten ? `"${p.tighten.labelEn}" ±${n2(p.tighten.fromHalf)} → ±${n2(p.tighten.toHalf)} mm${p.tighten.feasible ? "" : " (not enough alone)"}` : null,
+      p.windowTooNarrow ? "allowed window narrower than the tolerance sum" : null
     ].filter(Boolean).join("; ");
   },
   topContributor: (c) => {
     const t = c.a.contributions[0]!;
-    return `"${c.title}": the dimension that moves the gap most is "${t.label}" (${Math.round(t.worstCaseShare * 100)}% of the tolerance budget). Making it more precise or adjustable helps most.`;
+    return `"${c.title}": the dimension that moves the gap most is "${t.labelEn}" (${Math.round(t.worstCaseShare * 100)}% of the tolerance budget). Making it more precise or adjustable helps most.`;
   },
-  topContributorEvidence: (c) => c.a.contributions.slice(0, 4).map((x) => `${x.label} ±${n2(x.worstCaseMm)} mm (${Math.round(x.worstCaseShare * 100)}%)`).join("; "),
+  topContributorEvidence: (c) => c.a.contributions.slice(0, 4).map((x) => `${x.labelEn} ±${n2(x.worstCaseMm)} mm (${Math.round(x.worstCaseShare * 100)}%)`).join("; "),
   assumed: (c, count, notes) => {
     const parts: string[] = [];
     if (count) parts.push(`${count} tolerance value(s) are assumptions, not checked data`);

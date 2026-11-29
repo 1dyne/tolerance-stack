@@ -17,7 +17,7 @@ describe("rule suggested-fix", () => {
     expect(plan.tighten).toMatchObject({ fromHalf: 0.3, toHalf: 0.2, feasible: true });
     const f = run(pocket(0.3, 0.3, { min: 0, label: "x" }))[0]!;
     expect(f.severity).toBe("info");
-    expect(f.fix).toContain("Open the gap by 0.10 mm");
+    expect(f.fix).toMatch(/^Open the gap by 0\.10 mm and every build fits\./);
   });
   it("a window narrower than the tolerance sum cannot be fixed by moving a nominal; a hand-placed part gets the locating-feature advice", () => {
     const s = pocket(0.5, 0.3, { min: 0, max: 0.8, label: "x" });
@@ -26,7 +26,7 @@ describe("rule suggested-fix", () => {
     expect(plan.windowTooNarrow).toBe(true);
     expect(plan.shiftForAll).toBeNull();
     expect(plan.suggestAdjustable).toBe(true);
-    expect(run(s)[0]!.fix).toMatch(/instead of hand-placed tape/);
+    expect(run(s)[0]!.fix).toMatch(/^Print a ledge or slot that locates the part instead of taping it by hand\./);
   });
 });
 
@@ -34,12 +34,12 @@ describe("suggested-fix: message vs fix", () => {
   it("message states what is wrong and the shortfall; fix is the action only", () => {
     const ko = checkTolerances({ stacks: [pocket(0.3, 0.3, { min: 0, label: "보드가 들어가야 해요" })] }).findings.find((f) => f.ruleId === "suggested-fix")!;
     expect(ko.message).not.toBe(ko.fix);
-    expect(ko.message).toContain("필요한 최소 0.00mm보다 0.10mm 모자라요");
-    expect(ko.message).toContain("통계로 보면 0.08mm 여유가 있어요");
+    expect(ko.message).toBe("가장 나쁜 경우 틈이 0.10mm 모자라요.");
+    expect(ko.evidence).toContain("통계(RSS) 0.08mm 여유");
     expect(ko.fix).toMatch(/^틈을 0\.10mm 넓히면 모두 맞아요/);
     expect(ko.fix).not.toContain("모자라요");
     const en = run(pocket(0.3, 0.3, { min: 0, label: "x", labelEn: "board must fit" }))[0]!;
-    expect(en.message).toContain("falls 0.10 mm short of the required minimum 0.00 mm");
+    expect(en.message).toBe("In the worst case the gap is 0.10 mm too small.");
     expect(en.fix).not.toContain("short");
   });
 });

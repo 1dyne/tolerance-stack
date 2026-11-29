@@ -20,11 +20,13 @@ export type AssumedItem = { label: string; basis: string };
 export type Messages = {
   /** One sentence each, for people with no engineering background. */
   glossary: { worstCase: string; statistical: string; monteCarlo: string };
-  evidence(a: StackAnalysis): string;
+  /** Title, requirement and every number (worst case, statistical, MRSS, Monte Carlo). */
+  evidence(c: Ctx): string;
+  /** At most two short sentences in everyday words: what does not fit and how often. Numbers go to evidence. */
   nominalFails(c: Ctx): string;
   fitFails(c: Ctx): string;
   fitFailsSometimes(c: Ctx): string;
-  /** Action only. Empty string when there is no standard action. */
+  /** Action only, one or two sentences, the most practical option first. Empty string when there is no standard action. */
   fix(c: Ctx): string;
   /** What is wrong and by how much (the action is in `fix`). */
   suggestedFix(c: Ctx): string;

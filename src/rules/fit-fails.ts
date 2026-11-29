@@ -12,7 +12,7 @@ export const fitFails: Rule = {
   run(ctx) {
     const sides = classifySides(ctx).filter((s) => s.status === "fails");
     if (!sides.length) return [];
-    const c = { ...ctx, reqLabel: joinLabels(sides) };
-    return [{ ruleId: "fit-fails", severity: worstSeverity(sides), affected: affectedOf(ctx), message: ctx.m.fitFails(c), evidence: ctx.m.evidence(ctx.a), fix: ctx.m.fix(c) || undefined }];
+    const c = { ...ctx, reqLabel: joinLabels(sides), sides };
+    return [{ ruleId: "fit-fails", severity: worstSeverity(sides), affected: affectedOf(ctx), message: ctx.m.fitFails(c), evidence: ctx.m.evidence(c), fix: ctx.m.fix(c) || undefined }];
   }
 };
