@@ -48,9 +48,11 @@ export const PRESETS: Preset[] = [
     source: null, assumption: true, checkSource: "ISO 2768-1:1989 Table 1 (linear dimensions)"
   },
   {
-    id: "fdm-service", title: "FDM print from a print service (industrial machine)", titleKo: "FDM 출력 (출력 서비스, 산업용 장비)",
+    id: "fdm-service", title: "FDM print from a print service (prototyping / desktop-class FDM)", titleKo: "FDM 출력 (출력 서비스, 시제품용 FDM)",
     percent: { percent: 0.5, minMm: 0.5 }, distribution: N,
-    source: null, assumption: true, checkSource: "Hubs / Protolabs Network FDM dimensional-accuracy page (hubs.com/3d-printing/dimensional-accuracy); a search summary gave ±0.5 % with a ±0.5 mm floor, not yet read on the page"
+    source: "https://www.hubs.com/3d-printing/fdm/ (accessed 2026-12-01): Prototyping FDM \"± 0.5% with a lower limit on ± 0.5 mm\"; Industrial FDM \"± 0.3% with a lower limit of ± 0.3 mm\". Same figures on https://www.protolabs.com/services/3d-printing/fused-deposition-modeling/ (same company). This is Protolabs Network's statement of its own process.",
+    assumption: false, checkSource: "Hubs / Protolabs Network FDM capabilities page",
+    note: "Protolabs Network's prototyping (desktop-class) FDM. Its industrial FDM is ±0.3 % with a ±0.3 mm floor; give that as an explicit tolerance if you order industrial FDM."
   },
   {
     id: "fdm-desktop", title: "FDM print, calibrated desktop printer, XY", titleKo: "FDM 출력 (잘 맞춘 가정용 프린터), 가로·세로",
