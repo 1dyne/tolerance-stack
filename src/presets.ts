@@ -39,7 +39,7 @@ export const PRESETS: Preset[] = [
   {
     id: "iso2768-m", title: "ISO 2768-1 general tolerance, class m (medium), linear", titleKo: "ISO 2768-1 일반 공차 m(보통) 등급, 길이",
     bands: [sym(3, 0.1), sym(6, 0.1), sym(30, 0.2), sym(120, 0.3), sym(400, 0.5)], distribution: N,
-    source: null, assumption: true, checkSource: "ISO 2768-1:1989 Table 1 (linear dimensions), or a reproduction of that table by a machining supplier",
+    source: null, assumption: true, checkSource: "ISO 2768-1:1989 Table 1 (linear dimensions). A supplier's reproduction is not the standard",
     note: "For machined parts. Values below 0.5 mm are not covered by the standard."
   },
   {
