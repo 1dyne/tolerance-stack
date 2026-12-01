@@ -31,6 +31,14 @@ describe("presets", () => {
     expect(presetTolerance(p, 50)!.plus).toBeCloseTo(0.1, 12);
     expect(presetTolerance(p, 81)).toBeNull();
   });
+  it("resin-desktop follows the Formlabs bands (10 mm → ±0.08 floor, 30 mm → ±0.15, 80 mm → ±0.16, 150 mm → ±0.45)", () => {
+    const p = findPreset("resin-desktop")!;
+    expect(presetTolerance(p, 10)!.plus).toBeCloseTo(0.08, 12);
+    expect(presetTolerance(p, 30)!.plus).toBeCloseTo(0.15, 12);
+    expect(presetTolerance(p, 80)!.plus).toBeCloseTo(0.16, 12);
+    expect(presetTolerance(p, 150)!.plus).toBeCloseTo(0.45, 12);
+    expect(presetTolerance(p, 151)).toBeNull();
+  });
   it("one-sided presets keep their sign (H13 hole: +0.18/−0 at 3.4 mm)", () => {
     expect(presetTolerance(findPreset("it13")!, 3.4)).toEqual({ plus: 0.18, minus: 0 });
   });

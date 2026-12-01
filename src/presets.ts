@@ -68,8 +68,10 @@ export const PRESETS: Preset[] = [
   },
   {
     id: "resin-desktop", title: "Resin (SLA / MSLA) print, desktop", titleKo: "레진(SLA·MSLA) 출력, 가정용",
-    bands: [sym(30, 0.1), sym(80, 0.15), sym(150, 0.25)], distribution: N,
-    source: null, assumption: true, checkSource: "Formlabs Form 4 / Form 3 design guide dimensional-accuracy table, or the resin printer maker's spec; a search summary showed size-banded % values whose pages disagree with each other"
+    percentBands: [{ upToMm: 30, percent: 0.5, minMm: 0.08 }, { upToMm: 80, percent: 0.2, minMm: 0.08 }, { upToMm: 150, percent: 0.3, minMm: 0.15 }], distribution: N,
+    source: "https://formlabs.com/3d-printers/resin/tech-specs/ (accessed 2026-12-01), Typical Dimensional Tolerances (XY): Form Studio 1 (MSLA) \"1-30 mm features ±0.5% average (lower limit: ±0.08 mm)\", \"31-80 mm features ±0.2% average (lower limit: ±0.08 mm)\"; Form 4 \"1-30 mm features: ±0.15% (lower limit: ±0.02 mm)\", \"31-80 mm features: ±0.2% (lower limit: ±0.06 mm)\", \"81-150 mm features: ±0.3% (lower limit: ±0.15 mm)\". Form 4 figures also in https://formlabs.com/white-papers/form-4-design-guide/. The printer maker's statement for its own printers and resins.",
+    assumption: false, checkSource: "Formlabs Form 4 design guide / resin printer tech specs, or the resin printer maker's spec",
+    note: "Per band we take the wider of Formlabs' two current desktop printers: Form Studio 1 up to 80 mm, Form 4 for 81–150 mm. Form Studio 1's 81–150 mm line (±0.03 %, floor 0.08 mm) is smaller than its own value at 80 mm, so we treat it as a likely typo and do not use it. Other makers' MSLA printers are not covered by this source."
   },
   {
     id: "laser-acrylic", title: "Laser-cut acrylic sheet, outline", titleKo: "레이저 커팅 아크릴, 외곽",
