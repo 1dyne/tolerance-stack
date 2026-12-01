@@ -100,7 +100,10 @@ type Requirement = {
 
 A contributor without `tolerance` and without a usable `preset`, a non-numeric nominal, an unknown
 preset, a duplicate id or an inverted requirement does **not** produce a result: the stack's rules go
-into `skipped` with the reason. A missing value is never a pass.
+into `skipped` with the reason. A missing value is never a pass. Each skipped entry also carries
+`needs`: dotted paths of what to ask the person for, e.g. `"usb-plug-reach.plug-length.nominal"`,
+`"board-pocket.board.tolerance"`, `"<stackId>.requirement"` or `"stacks"`. The field is one of `nominal`,
+`tolerance`, `direction`, `sensitivity`, `distribution`, `thermal` or `id`.
 
 ### Fit helpers
 
@@ -236,6 +239,11 @@ document to open. Once someone has read that page, set `source` to its URL and `
 | `hand-placement` | ±1.0, adjustable | uniform | no published source exists: measure 5 of your own placements |
 | `it13` | H13: ≤3: +0.14 · ≤6: +0.18 · ≤10: +0.22 · ≤18: +0.27 (−0) | normal | ISO 286-1:2010 Table 1, ISO 273 |
 | `screw-major-6g` | ≤3: −0.02…−0.13 · ≤6: −0.02…−0.17 | normal | ISO 965-2/-3 |
+
+A second verification pass was attempted on 2026-12-01 after the hosts named in `checkSource` were added to
+the environment's network. From this build session the vendor pages still could not be opened: the
+WebFetch tool failed DNS for them (e.g. jlcpcb.com: ENOTFOUND), and fetching with curl was not permitted by
+this session's tool permissions. No page was read, so no preset changed and none is cited.
 
 #### Primary data that could be reached (2026-11-29, through GitHub)
 
