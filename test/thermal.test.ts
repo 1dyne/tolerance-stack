@@ -9,8 +9,12 @@ describe("thermal contributor", () => {
     expect(r.nominal).toBeCloseTo(0.023, 12);
     expect(r.plus).toBeCloseTo(0.023, 12);
     expect(r.distribution).toEqual({ kind: "uniform" });
-    expect(r.assumption).toBe(true);
+    expect(r.assumption).toBe(false); // sourced (Hubs 6061-T6 page, 22.7–23.9 ×10⁻⁶/°C)
     expect(r.basis).toBe("thermal:aluminium");
+  });
+  it("a material still flagged as an assumption carries the flag (PETG)", () => {
+    const r = resolveContributor(thermal({ id: "t", material: "PETG", lengthMm: 10, deltaTMinK: 0, deltaTMaxK: 10, direction: 1 })) as ResolvedContributor;
+    expect(r.assumption).toBe(true);
   });
   it("accepts alphaPerK directly and negative temperature changes", () => {
     const r = resolveContributor({ kind: "thermal", id: "t", alphaPerK: 1e-4, lengthMm: 10, deltaTMinK: -10, deltaTMaxK: 0, direction: -1 }) as ResolvedContributor;

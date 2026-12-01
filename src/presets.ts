@@ -137,15 +137,20 @@ export const PRESETS: Preset[] = [
 export type ThermalMaterial = { id: string; title: string; titleKo: string; alphaPerK: number; source: string | null; assumption: boolean; checkSource: string; note?: string };
 
 export const THERMAL_MATERIALS: ThermalMaterial[] = [
-  { id: "PLA", title: "PLA (printed)", titleKo: "PLA (출력물)", alphaPerK: 68e-6, source: null, assumption: true,
-    checkSource: "The technical data sheet of the filament you buy (CLTE, ISO 11359-2); published PLA values we saw in search summaries ranged about 40–70 µm/m·K",
-    note: "We use the high end so the effect is not under-estimated." },
+  { id: "PLA", title: "PLA (printed)", titleKo: "PLA (출력물)", alphaPerK: 101e-6,
+    source: "https://www.hubs.com/3d-printing/plastic/pla/fdm-prototyping-pla/ (accessed 2026-12-01): material properties, thermal expansion coefficient \"101\" in the page's unit \"10^-6/ºC\" (unit label from https://www.hubs.com/material-subset-tables.js). Protolabs Network's value for the PLA it prints; no test standard is named.",
+    assumption: false,
+    checkSource: "The technical data sheet of the filament you buy (CLTE, ISO 11359-2)",
+    note: "The only PLA figure we could open. It is a print service's value for its own PLA, not a filament data sheet, and the same field on Hubs' ABS pages is inconsistent (see README §4), so check your filament's data sheet when the thermal term matters." },
   { id: "PETG", title: "PETG (printed)", titleKo: "PETG (출력물)", alphaPerK: 60e-6, source: null, assumption: true,
     checkSource: "The filament maker's technical data sheet (CLTE)" },
   { id: "ABS", title: "ABS (printed)", titleKo: "ABS (출력물)", alphaPerK: 90e-6, source: null, assumption: true,
     checkSource: "The filament maker's technical data sheet (CLTE); search summaries showed 72–108 µm/m·K for ABS grades" },
-  { id: "aluminium", title: "Aluminium alloy (e.g. 6061)", titleKo: "알루미늄 합금 (예: 6061)", alphaPerK: 23e-6, source: null, assumption: true,
-    checkSource: "The alloy datasheet (e.g. ASM / MatWeb entry for 6061-T6)" }
+  { id: "aluminium", title: "Aluminium alloy (e.g. 6061)", titleKo: "알루미늄 합금 (예: 6061)", alphaPerK: 23e-6,
+    source: "https://www.hubs.com/cnc-machining/metal/aluminum/aluminum-6061/ (accessed 2026-12-01): Aluminum 6061-T6 material properties, thermal expansion coefficient \"22,7 - 23,9\" in the page's unit \"10^-6/ºC\" (unit label from https://www.hubs.com/material-subset-tables.js). 23 lies inside that range.",
+    assumption: false,
+    checkSource: "The alloy datasheet (e.g. ASM / MatWeb entry for 6061-T6)",
+    note: "Stated for 6061-T6; other alloys differ." }
 ];
 
 export function findPreset(id: string): Preset | undefined {
