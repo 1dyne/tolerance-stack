@@ -82,12 +82,16 @@ export const PRESETS: Preset[] = [
   {
     id: "pcb-outline", title: "PCB outline, routed edge", titleKo: "PCB 외곽 (라우팅 가공)",
     bands: [sym(1000, 0.2)], distribution: N,
-    source: null, assumption: true, checkSource: "JLCPCB or PCBWay capabilities page, 'board outline tolerance' (a search summary gave ±0.2 mm routed, ±0.4 mm V-score)"
+    source: "https://jlcpcb.com/capabilities/pcb-capabilities (accessed 2026-12-01): \"Dimension tolerance for routed board edges: ±0.2 mm (regular precision); ±0.1 mm (high precision)\" and \"Dimension tolerance for V-cut board edges: ±0.4 mm\". JLCPCB's statement of its own process.",
+    assumption: false, checkSource: "JLCPCB or PCBWay capabilities page, 'board outline tolerance'",
+    note: "JLCPCB regular precision, routed edge. A V-cut (V-score) edge is ±0.4 mm: give that as an explicit tolerance. Other fabs state their own value."
   },
   {
-    id: "pcb-thickness", title: "PCB thickness (≥ 1.0 mm board), ±10 %", titleKo: "PCB 두께 (1.0mm 이상), ±10%",
+    id: "pcb-thickness", title: "PCB thickness, ±10 % (±0.1 mm below 1.0 mm)", titleKo: "PCB 두께, ±10% (1.0mm 미만은 ±0.1mm)",
     percent: { percent: 10, minMm: 0.1 }, distribution: N,
-    source: null, assumption: true, checkSource: "JLCPCB or PCBWay capabilities page, 'board thickness tolerance'"
+    source: "https://jlcpcb.com/capabilities/pcb-capabilities (accessed 2026-12-01): \"Thickness Tolerance (Thickness≥1.0mm) ± 10%\", e.g. 1.6 mm → 1.44–1.76 mm; below 1.0 mm \"± 0.1mm\", e.g. 0.8 mm → 0.7–0.9 mm. JLCPCB's statement of its own process.",
+    assumption: false, checkSource: "JLCPCB or PCBWay capabilities page, 'board thickness tolerance'",
+    note: "±10 % for boards ≥ 1.0 mm, ±0.1 mm below (the floor reproduces the thinner-board rule exactly)."
   },
   {
     id: "header-position", title: "2.54 mm pin header, pin position (non-cumulative)", titleKo: "2.54mm 핀 헤더, 핀 위치",
