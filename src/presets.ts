@@ -1,23 +1,27 @@
 // Tolerance presets and thermal coefficients.
 //
-// HONESTY NOTE (2026-11-29): this package was written in a cloud session whose network allowed
-// package registries only. Every page we tried to open for these numbers (ISO 2768 reproductions,
-// Hubs/Xometry/Formlabs design guides, Ponoko, JLCPCB, Samtec, M5Stack, USB-IF) was blocked.
-// So EVERY value below is `assumption: true`, and `checkSource` names the document that should be
-// opened to confirm or replace it. `source` stays null until someone has actually read the page.
+// HONESTY NOTE: the package was first written (2026-11-29) without network access, so every value
+// started as `assumption: true`. A source pass on 2026-12-01 opened the pages named in `checkSource`
+// where they could be reached. A value has `assumption: false` only when `source` holds the URL that
+// was opened, the figure quoted from it and the access date. Everything else is still an assumption;
+// README §4 records what was opened for it and why that did not settle the value.
 // Do not change `assumption` to false without filling `source` with the URL you opened.
 
 import type { Distribution } from "./types.js";
 
 export type SizeBand = { /** Applies to |nominal| ≤ upToMm (and > previous band). */ upToMm: number; plus: number; minus: number };
 
+export type PercentBand = { upToMm: number; percent: number; minMm: number };
+
 export type Preset = {
   id: string;
   title: string;
   titleKo: string;
-  /** Fixed band table by nominal size, or a percentage of the size with a floor. */
+  /** Fixed band table by nominal size, a percentage of the size with a floor, or a percentage per size band. */
   bands?: SizeBand[];
   percent?: { percent: number; minMm: number; maxSizeMm?: number };
+  /** Symmetric ±max(size·percent/100, minMm), with percent and floor chosen by size band (|nominal| ≤ upToMm). */
+  percentBands?: PercentBand[];
   distribution: Distribution;
   /** Position set by hand at assembly (affects fix advice). */
   adjustable?: boolean;
@@ -147,6 +151,13 @@ export function presetTolerance(p: Preset, nominal: number): { plus: number; min
     if (p.percent.maxSizeMm != null && size > p.percent.maxSizeMm) return null;
     const t = Math.max(size * p.percent.percent / 100, p.percent.minMm);
     return { plus: t, minus: t };
+  }
+  if (p.percentBands) {
+    for (const b of p.percentBands) if (size <= b.upToMm) {
+      const t = Math.max(size * b.percent / 100, b.minMm);
+      return { plus: t, minus: t };
+    }
+    return null;
   }
   for (const b of p.bands ?? []) if (size <= b.upToMm) return { plus: b.plus, minus: b.minus };
   return null;

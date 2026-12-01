@@ -23,6 +23,14 @@ describe("presets", () => {
     expect(presetTolerance(p, 40)).toEqual({ plus: 0.5, minus: 0.5 });
     expect(presetTolerance(p, 200)).toEqual({ plus: 1, minus: 1 });
   });
+  it("percentage-per-band presets pick the band, then apply its floor", () => {
+    const p = { id: "x", title: "x", titleKo: "x", distribution: { kind: "normal" as const }, source: null, assumption: true, checkSource: "synthetic test preset",
+      percentBands: [{ upToMm: 30, percent: 0.5, minMm: 0.08 }, { upToMm: 80, percent: 0.2, minMm: 0.08 }] };
+    expect(presetTolerance(p, 10)).toEqual({ plus: 0.08, minus: 0.08 });
+    expect(presetTolerance(p, 30)!.plus).toBeCloseTo(0.15, 12);
+    expect(presetTolerance(p, 50)!.plus).toBeCloseTo(0.1, 12);
+    expect(presetTolerance(p, 81)).toBeNull();
+  });
   it("one-sided presets keep their sign (H13 hole: +0.18/−0 at 3.4 mm)", () => {
     expect(presetTolerance(findPreset("it13")!, 3.4)).toEqual({ plus: 0.18, minus: 0 });
   });

@@ -8,7 +8,7 @@ import type { RuleCtx } from "./rules/context.js";
 
 export * from "./types.js";
 export { PRESETS, THERMAL_MATERIALS, findPreset, presetTolerance } from "./presets.js";
-export type { Preset, SizeBand, ThermalMaterial } from "./presets.js";
+export type { Preset, SizeBand, PercentBand, ThermalMaterial } from "./presets.js";
 export { shaftInHole, partInPocket, stackUnderLid, openingToConnector, thermal, quickFit } from "./helpers.js";
 export type { Dim, QuickFitInput } from "./helpers.js";
 export { createRng } from "./methods/prng.js";
