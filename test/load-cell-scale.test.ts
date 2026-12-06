@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import raw from "../examples/sam-scale.json";
+import raw from "../examples/load-cell-scale.json";
 import { checkTolerances } from "../src/index.js";
 import type { ToleranceInput } from "../src/types.js";
 
@@ -7,7 +7,7 @@ const input = raw as unknown as ToleranceInput;
 const r = checkTolerances(input);
 const by = (stack: string) => r.findings.filter((f) => f.affected[0] === stack);
 
-describe("Samantha stock scale example", () => {
+describe("load-cell stock scale example", () => {
   it("runs and analyses every complete stack", () => {
     expect(r.analyses.map((a) => a.id)).toEqual(["board-in-pocket", "board-in-pocket-printed-ledge", "usb-notch-z", "usb-notch-x", "plate-clearance", "plate-to-strip"]);
   });

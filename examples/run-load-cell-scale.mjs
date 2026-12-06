@@ -1,8 +1,8 @@
-// Run the Samantha example: node examples/run-sam.mjs [ko|en]
+// Run the load-cell scale example: node examples/run-load-cell-scale.mjs [ko|en]
 import { readFileSync } from "node:fs";
 import { checkTolerances } from "../dist/index.js";
 
-const input = JSON.parse(readFileSync(new URL("./sam-scale.json", import.meta.url), "utf8"));
+const input = JSON.parse(readFileSync(new URL("./load-cell-scale.json", import.meta.url), "utf8"));
 const locale = process.argv[2] === "en" ? "en" : "ko";
 const r = checkTolerances(input, { locale });
 const f = (x) => x.toFixed(2);

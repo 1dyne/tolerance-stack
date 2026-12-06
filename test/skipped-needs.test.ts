@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import raw from "../examples/sam-scale.json";
+import raw from "../examples/load-cell-scale.json";
 import { checkTolerances } from "../src/index.js";
 import type { ToleranceInput } from "../src/types.js";
 
@@ -17,7 +17,7 @@ describe("skipped[].needs: what to ask the person for", () => {
     expect(needsOf({ stacks: [{ id: "s", contributors: [] }] })).toEqual(["s.contributors"]);
     expect(needsOf({ stacks: [{ id: "s", contributors: [{ id: "a", nominal: 1, tolerance: 0.1, direction: 1 }] }] })).toEqual(["s.requirement"]);
   });
-  it("every skipped entry carries needs (Samantha: USB plug length)", () => {
+  it("every skipped entry carries needs (load-cell scale: USB plug length)", () => {
     const r = checkTolerances(raw as unknown as ToleranceInput);
     expect(r.skipped.length).toBeGreaterThan(0);
     for (const s of r.skipped) expect(s.needs!.length).toBeGreaterThan(0);

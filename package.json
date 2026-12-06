@@ -27,7 +27,7 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "example": "npm run build && node examples/run-sam.mjs"
+    "example": "npm run build && node examples/run-load-cell-scale.mjs"
   },
   "repository": {
     "type": "git",

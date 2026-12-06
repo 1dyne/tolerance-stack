@@ -1,7 +1,7 @@
 // Fit messages are read on a phone by people with no engineering background:
 // at most two short sentences, everyday words, numbers and method names only in `evidence`.
 import { describe, expect, it } from "vitest";
-import raw from "../examples/sam-scale.json";
+import raw from "../examples/load-cell-scale.json";
 import { checkTolerances } from "../src/index.js";
 import type { ToleranceInput } from "../src/types.js";
 import { pocket } from "./fixtures/stacks.js";
